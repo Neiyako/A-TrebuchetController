@@ -78,13 +78,15 @@ void handleSerial() {
 
 void setup() {
     Serial.begin(115200);
-    pinMode(LED_BUILTIN, OUTPUT);
+    pinMode(AppConfig::kStatusLedPin, OUTPUT);
 
     Infrared::begin();
     controller.begin();
 
     Serial.println();
     Serial.println(F("TrebuchetController monitor v0.1"));
+    Serial.println(F("Shield: Sensor Shield V5.0 extended (3-pin G/V/S)."));
+    Serial.println(F("Servos: external 5V bus only; V pins not used."));
     Serial.println(F("No servo actuation is implemented."));
     Serial.println(F("Verify sensor polarity before relying on detection."));
     printHelp();
@@ -97,9 +99,9 @@ void loop() {
     handleSerial();
     controller.update(now);
 
-    // Onboard LED indicates a latched software fault.
+    // Onboard D13 LED (paralleled on the shield) indicates a latched fault.
     digitalWrite(
-        LED_BUILTIN,
+        AppConfig::kStatusLedPin,
         controller.state() == SystemState::Fault ? HIGH : LOW
     );
 

@@ -1,0 +1,164 @@
+% !TEX program = xelatex
+% 江苏大学基础工程训练中心 项目计划书（与 Word 模板版式一致）
+% 编译：xelatex 项目计划书.tex
+\documentclass[12pt,fontset=mac]{ctexart}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{array,tabularx,multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% 与 Word 正文字体一致：华文仿宋；标题用黑体
+\setCJKmainfont[AutoFakeBold=3]{STFangsong}
+\setCJKsansfont[AutoFakeBold=3]{STHeiti}
+
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{empty}
+
+% 竖排标签（Word 中窄列逐字换行的效果）；调用如 \vlabel{组\\[2pt]长}
+\newcommand{\vlabel}[1]{{\heiti\bfseries\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}}
+
+% 固定高度的内容区块：#1 标签 #2 高度 #3 内容
+\newcommand{\formblock}[3]{%
+  \noindent
+  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}m{1.15cm}|X|}
+  \hline
+  \vlabel{#1} &
+  \parbox[t][#2][t]{\linewidth}{\vspace{2mm}#3} \\ \hline
+  \end{tabularx}\par\vspace{0pt}}
+
+\begin{document}
+
+%======================= 封面 =======================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.5cm}
+  \includegraphics[width=3.28cm]{jsu_emblem.jpeg}\\[0.55cm]
+  \includegraphics[width=11.64cm]{jsu_name.png}\\[0.25cm]
+  {\addfontfeatures{LetterSpace=18}\bfseries JIANGSU UNIVERSITY}\\[-0.1cm]
+  \rule{11.64cm}{1.2pt}
+  \vspace{2.6cm}
+
+  {\fontsize{26pt}{38pt}\selectfont\heiti\bfseries 项\ 目\ 计\ 划\ 书}
+\end{center}
+
+\vspace{2.8cm}
+{\heiti\bfseries
+\hspace*{3.2cm}项目名称:\ \underline{\makebox[8.6cm]{基于Arduino的投石车控制系统设计}}\\[0.75cm]
+\hspace*{3.2cm}学生姓名:\ \underline{\makebox[8.6cm]{靳盛文，曾振灏}}\\[0.75cm]
+\hspace*{3.2cm}导\ \ \ \ 师:\ \underline{\makebox[8.6cm]{}}\par}
+
+\vfill
+\begin{center}
+  {\fontsize{16pt}{24pt}\selectfont\heiti\bfseries 基\ 础\ 工\ 程\ 训\ 练\ 中\ 心}\\[1.1cm]
+  {\heiti\bfseries {{2026}}\ 年\ \ {{10}}\ 月}
+\end{center}
+\vspace*{0.8cm}
+
+\clearpage
+
+%======================= 计划书表格 =======================
+% 成员名单
+\noindent
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}m{1.15cm}|>{\centering\arraybackslash}m{1.7cm}|>{\centering\arraybackslash}m{2.3cm}|X|}
+\hline
+\multirow{2}{*}{\vlabel{\\[2pt]组长}} & {\heiti 姓名} & {\heiti 专业} & {\heiti 项目分工} \\ \hline
+\rule{0pt}{0.95cm} & \underline{\makebox[1.7cm]{靳盛文}} & \underline{\makebox[2.3cm]{自动化}} & \underline{\makebox[4cm]{代码与电路}} \\ \hline
+\multirow{9}{*}{\vlabel{组\\[2pt]员}} \rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & \underline{\makebox[1.7cm]{曾振灏}} & \underline{\makebox[2.3cm]{自动化}} & \underline{\makebox[4cm]{建模与设计}} \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \cline{2-4}
+\rule{0pt}{0.63cm} & & & \\ \hline
+\end{tabularx}
+\par\vspace{0pt}
+
+% 项目任务
+\formblock{项\\[2pt]目\\[2pt]任\\[2pt]务}{13.2cm}{%
+\textbf{项目目标：}设计并制作一套以 Arduino Uno R3 为核心的投石车自动控制系统，在机械投石机构的基础上实现瞄准调节、可控发射与安全监测的自动化，完成可重复演示的整机样机。
+
+\textbf{功能目标：}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+  \item 可控发射：MG995 大扭矩舵机驱动击发机构，配合杠杆击打撞针完成小球的蓄力与释放；
+  \item 瞄准调节：2 路 SG90 舵机调节发射俯仰角，投射参数可重复设定；
+  \item 安全监测：HW-870 红外模块实时监测发射区，检测到障碍即锁定发射并声光报警；
+  \item 人机交互：按钮操作与绿/黄/红三色状态指示灯，支持测试模式与故障复位。
+\end{enumerate}
+
+\textbf{结构组成：}本体采用 3D 打印件装配，发射机构为杠杆击打撞针方案；控制部分以 Uno R3 + Sensor Shield V5.0 拓展版引出接口（数字 3 针排 + 模拟/IIC/POWER 扩展口），舵机由独立 5V/10A 电源供电（7.5A 保险丝 + NC 自锁急停），与逻辑电源构成双电源域。
+
+\textbf{预期成果：}可演示样机一台、v1.0 固件（监测 + 安全联锁 + 舵机驱动）、接口与接线规范文档一套、含电源容量与堵转电流的实测报告。}
+
+% 项目设计方案（单独一页）
+\clearpage
+\formblock{项\\[2pt]目\\[2pt]设\\[2pt]计\\[2pt]方\\[2pt]案}{23.2cm}{%
+\textbf{一、总体框架}
+
+系统分为三层：感知层（HW-870 红外障碍检测、测试/复位按钮）、决策层（Uno 状态机固件）、执行层（MG995 击发舵机、2 路 SG90 瞄准舵机、三色 LED 指示）。机械结构如图~1：发射筒通过销轴铰接于底座，底座开设弧形槽实现俯仰角调节与锁定；MG995 舵机驱动杠杆击打撞针，沿发射筒撞击筒内小球，将小球从筒口击出。
+
+\begin{center}
+\begin{tabular}{c@{\hspace{4mm}}c}
+\includegraphics[height=2.9cm]{model_a.png} & \includegraphics[height=2.9cm]{model_b.png} \\[1.5mm]
+\includegraphics[height=2.9cm]{model_c.png} & \includegraphics[height=2.9cm]{model_d.png} \\[0.8mm]
+\multicolumn{2}{c}{{\small 图~1\quad 击发机构三维模型（四个视角）}}
+\end{tabular}
+\end{center}
+
+\textbf{二、电气设计}
+
+\begin{center}\small
+\begin{tabular}{|c|c|p{7.6cm}|}
+\hline
+\textbf{功能} & \textbf{Uno 引脚} & \textbf{说明} \\ \hline
+HW-870 红外 & D2 & 检测到障碍输出 LOW，触发发射锁定 \\ \hline
+测试 / 复位按钮 & D3 / D4 & 只接 S/G，V 针不接 \\ \hline
+MG995 击发舵机 & D5 & 只取 S/G，电源外接独立 5V 母线 \\ \hline
+SG90 瞄准舵机 $\times$2 & D6 / D9 & 只取 S/G，电源外接 \\ \hline
+状态 LED & D10--D13 & 绿/黄/红经 330 $\Omega$ 限流，D13 板载故障灯 \\ \hline
+\end{tabular}
+\end{center}
+
+供电采用双电源域：逻辑由 USB 5V 供电，舵机母线由独立 5V/10A 电源经 7.5A 保险丝与 NC 自锁急停串入正极，共地星点；拓展版 V 排针仅供小电流外设，SEL/VCC 端子不接舵机母线，舵机只取 S/G。急停直接切断舵机正极——软件停止不等于硬件断电。
+
+\textbf{三、软件设计}
+
+固件为有限状态机：待机 $\to$ 就绪 $\to$ 发射 $\to$ 故障锁定；红外检测到障碍（LOW）立即锁定击发并红色警示，区域清空并复位后解除。串口 115200 提供测试与故障注入命令；引脚与接线以 v3.1 规范冻结，先改文档、再改 \texttt{config.h}。}
+
+% 实施计划 / 创新点 / 导师意见
+\clearpage
+\formblock{实\\[2pt]施\\[2pt]计\\[2pt]划}{9.6cm}{%
+\begin{center}\small
+\begin{tabular}{|c|c|p{8.2cm}|c|}
+\hline
+\textbf{阶段} & \textbf{时间} & \textbf{主要内容} & \textbf{责任人} \\ \hline
+方案设计 & 第1--2周 & 击发机构三维建模与仿真、控制方案细化、元器件采购 & \\ \hline
+结构制作 & 第3--4周 & 3D 打印件制作、热熔螺母埋植与整机装配、舵机安装 & \\ \hline
+电气联调 & 第5--6周 & 双电源接线与上电检查、红外监测与状态机固件联调 & \\ \hline
+发射联调 & 第7--8周 & 舵机行程整定、发射流程联调、精度与重复性测试 & \\ \hline
+总结答辩 & 第9--10周 & 整机安全测试、报告撰写、演示准备与答辩 & \\ \hline
+\end{tabular}
+\end{center}
+
+各阶段责任人由组长按组员分工填写；每周例会检查进度，接口改动须经组长确认并同步规范文档。}
+
+\formblock{项\\[2pt]目\\[2pt]创\\[2pt]新\\[2pt]点}{7.2cm}{%
+\small\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0pt,topsep=2pt]
+  \item \textbf{杠杆击打撞针发射：}以杠杆击打撞针撞击小球发射，而非杠杆直接抛射小球，出射姿态一致，便于与舵机行程匹配，提高发射重复精度；
+  \item \textbf{热熔螺母连接工艺：}零件拼接采用热熔螺母与螺丝咬合，取代螺丝直接咬合打印件，大幅降低滑丝风险，提高组合度与可拆装性；
+  \item \textbf{双电源域安全架构：}逻辑与舵机电源分离，保险丝 + NC 自锁急停直接切断舵机正极，软件停止不等于硬件断电；
+  \item \textbf{红外监测发射联锁：}发射区检测到障碍即锁定击发并声光报警，区域清空后方可复位，保障人身安全；
+  \item \textbf{接口基线文档化管理：}引脚与接线以 v3.1 规范冻结，先改文档再改代码，协作可追溯。
+\end{enumerate}}
+
+\formblock{导\\[2pt]师\\[2pt]意\\[2pt]见}{4.5cm}{%
+\vspace{1.7cm}
+\hspace*{8.2cm}导师签字：\underline{\makebox[2.6cm]{\hfill}}\\[0.45cm]
+\hspace*{9.6cm}年\quad\quad 月\quad\quad 日}
+
+\end{document}

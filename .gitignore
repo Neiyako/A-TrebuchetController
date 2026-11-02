@@ -1,0 +1,6 @@
+.DS_Store
+texput.log
+tstex_modules/
+*.aux
+*.log
+*.out
