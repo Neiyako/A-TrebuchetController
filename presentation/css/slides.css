@@ -20,13 +20,14 @@
   position: absolute; left: 120px; top: 700px; width: 120px; height: 4px; background: var(--orange);
 }
 .s-cover .cover-photo {
-  position: absolute; left: 1000px; top: 430px; width: 920px; height: 610px; margin: 0; overflow: hidden;
+  position: absolute; left: 1000px; top: 430px; width: 920px; height: 640px; margin: 0;
+  display: flex; flex-direction: column;
 }
 .s-cover .cover-photo img {
-  width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
+  width: 100%; height: 600px; object-fit: cover; display: block;
 }
 .s-cover .cover-photo figcaption {
-  position: absolute; left: 0; bottom: 0;
+  margin-top: 10px;
   font-family: var(--font-mono); font-size: 14px; color: var(--ink-2); letter-spacing: .04em;
 }
 .s-cover .cover-team {
@@ -77,11 +78,13 @@
   display: flex; flex-direction: column; align-items: flex-start;
   border-top: 1px solid var(--ink);
 }
-.s-mech .mech-main img { width: 100%; height: 560px; object-fit: contain; mix-blend-mode: multiply; }
+.s-mech .mech-main img { width: 100%; height: 560px; object-fit: contain; }
 .s-mech .mech-sub { position: absolute; margin: 0; top: 300px; width: 330px; height: 300px; border-top: 1px solid var(--ink); }
 .s-mech .mech-sub.s-b { left: 820px; }
 .s-mech .mech-sub.s-d { left: 1190px; }
-.s-mech .mech-sub img { width: 100%; height: 250px; object-fit: contain; mix-blend-mode: multiply; }
+.s-mech .mech-sub.s-c { left: 1560px; width: 240px; }
+.s-mech .mech-sub img { width: 100%; height: 250px; object-fit: contain; }
+.s-mech .mech-sub.s-b img, .s-mech .mech-sub.s-d img { mix-blend-mode: multiply; }
 .s-mech figcaption {
   font-family: var(--font-mono); font-size: 14px; letter-spacing: .04em; color: var(--ink-2); padding-top: 10px;
 }
@@ -93,7 +96,7 @@
 .s-mech .mech-layers h4 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
 .s-mech .mech-layers p { margin: 0; font-size: 20px; line-height: 1.55; color: var(--ink-2); font-weight: 300; }
 .s-mech .mech-note {
-  position: absolute; left: 1560px; top: 330px; width: 250px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-2);
+  position: absolute; left: 120px; top: 962px; width: 620px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-2);
 }
 
 /* ---------- 05 工作原理：水平时间轨 ---------- */
@@ -299,12 +302,12 @@
 }
 .s-final .video-frame video { width: 100%; height: 100%; display: block; background: #20252B; }
 .s-final .video-missing {
-  position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; gap: 12px; padding: 48px;
-  color: var(--bg); border: 1px dashed #68717B; margin: 0;
+  position: absolute; left: 0; right: 0; bottom: 0; display: none; flex-direction: column; gap: 6px;
+  padding: 22px 28px; color: var(--bg); background: rgba(32,37,43,.82); margin: 0;
 }
 .s-final .video-missing.show { display: flex; }
-.s-final .video-missing b { font-size: 32px; font-weight: 600; }
-.s-final .video-missing p { margin: 0; font-size: 20px; color: #A9B0B8; line-height: 1.6; }
+.s-final .video-missing b { font-size: 24px; font-weight: 600; }
+.s-final .video-missing p { margin: 0; font-size: 17px; color: #C9CED3; line-height: 1.5; }
 .s-final .video-missing code { background: rgba(245, 245, 242, .08); color: var(--bg); }
 .s-final .video-cap {
   position: absolute; left: 120px; top: 806px; font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); margin: 0;

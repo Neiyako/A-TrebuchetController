@@ -49,7 +49,10 @@
   const missing = document.getElementById('videoMissing');
   if (video && missing) {
     video.addEventListener('error', () => missing.classList.add('show'));
-    video.addEventListener('loadedmetadata', () => missing.classList.remove('show'));
+    video.addEventListener('loadedmetadata', () => {
+      missing.classList.remove('show');
+      video.controls = true;   // 视频可用时才显示播放控件
+    });
     // file:// 下缺失文件有时不触发 error，此处兜底检查
     if (video.networkState === 3) missing.classList.add('show');
   }
