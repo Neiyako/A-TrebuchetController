@@ -8,27 +8,6 @@
 (function () {
   const D = window.PRESENTATION_DATA || {};
 
-  // ---------- 实验验证：柱状图 ----------
-  const bars = document.getElementById('valBars');
-  const empty = document.getElementById('valEmpty');
-  const runs = (D.validation && D.validation.runs) || [];
-
-  if (bars) {
-    if (runs.length) {
-      const max = Math.max(...runs.map(r => r.value)) || 1;
-      runs.forEach((r, i) => {
-        const b = document.createElement('div');
-        b.className = 'bar';
-        b.style.left = `${8 + i * (84 / runs.length)}%`;
-        b.style.height = `${(r.value / max) * 100}%`;
-        b.style.width = `${Math.max(14, 70 / runs.length)}px`;
-        b.title = `${r.label}：${r.value} ${D.validationUnit || ''}`;
-        bars.appendChild(b);
-      });
-      if (empty) empty.textContent = `单位：${D.validationUnit || '—'}；共 ${runs.length} 组数据。`;
-    }
-  }
-
   // ---------- 优化页：结果栏 ----------
   const opt = (D.optimization) || {};
   document.querySelectorAll('[data-field]').forEach(el => {
@@ -68,9 +47,6 @@
       railFill.style.transform = `scaleX(${railStep[Math.min(step, 4)]})`;
     }
 
-    if (slide.classList.contains('s-val') && bars) {
-      bars.querySelectorAll('.bar').forEach(b => b.classList.toggle('is-on', step >= 3));
-    }
   }
 
   window.Anim = { onStep };

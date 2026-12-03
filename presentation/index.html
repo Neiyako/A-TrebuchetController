@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>基于 Arduino 的投石车控制系统设计 · 答辩演示</title>
-<link rel="stylesheet" href="css/global.css?v=20261225">
-<link rel="stylesheet" href="css/typography.css?v=20261225">
-<link rel="stylesheet" href="css/slides.css?v=20261225">
+<link rel="stylesheet" href="css/global.css?v=20261226">
+<link rel="stylesheet" href="css/typography.css?v=20261226">
+<link rel="stylesheet" href="css/slides.css?v=20261226">
 </head>
 <body>
 
@@ -370,7 +370,7 @@
   <div class="chal-meas" data-step="6">
     <div><span>上膛所需扭矩</span><b>待实测</b></div>
     <div><span>MG995 可用扭矩（实际电压下）</span><b>待实测</b></div>
-    <div><span>上膛段峰值电流</span><b>待实测</b></div>
+    <div><span>上膛段峰值电流</span><b>未记录</b></div>
   </div>
   <aside class="notes">本页先说明问题，不下结论。能确认的是：上膛依赖 MG995 单向运转；无法确认的是扭矩差距有多大，这些空位要用实测补齐，不能用推测填。</aside>
 </section>
@@ -449,17 +449,31 @@
     <tbody>
       <tr><td>红外空场读数</td><td>无球，固件开机自检</td><td>约 20</td><td><span class="st-ok">已记录</span></td></tr>
       <tr><td>红外有球读数</td><td>球放置到位</td><td>约 17</td><td><span class="st-ok">已记录</span></td></tr>
-      <tr><td>单发完整流程</td><td>三发循环中 1 发</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
-      <tr><td>三发连续运行</td><td>整机满电，无复位</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
-      <tr><td>MG995 堵转电流</td><td>单只 / 三只同时</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
-      <tr><td>重复性</td><td>同条件连续 N 次</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
+      <tr><td>单次运行</td><td>完整动作序列</td><td>约 5 s，重复 3 次</td><td><span class="st-ok">已记录</span></td></tr>
+      <tr><td>发射成功率</td><td>20–30 发</td><td>≥90%，失败 2–3 次</td><td><span class="st-ok">已记录</span></td></tr>
+      <tr><td>MG995 堵转电流</td><td>单只</td><td class="pend">未记录</td><td><span class="st-pend">未测</span></td></tr>
+      <tr><td>连续运行考核</td><td>长时间多轮</td><td class="pend">未开展</td><td><span class="st-pend">未测</span></td></tr>
     </tbody>
   </table>
 
   <div class="val-chart" data-step="3">
-    <header><b>上膛段重复性</b><span>单位待定 · 数据未录入</span></header>
-    <div class="bars" id="valBars"></div>
-    <p class="chart-empty" id="valEmpty">数据待录入：在 <code>js/data.js</code> 的 <code>validation.runs</code> 中填入实测值后，此处自动绘制。</p>
+    <header><b>发射成功率</b><span>20–30 发实测样本</span></header>
+
+    <div class="rate">
+      <b>≥90<span>%</span></b>
+      <div class="rate-bar" aria-hidden="true">
+        <i class="ok" style="width:90%"></i>
+        <i class="ng" style="width:10%"></i>
+      </div>
+      <p class="rate-legend"><span><i class="dot-ok"></i>成功</span><span><i class="dot-ng"></i>失败 2–3 次</span></p>
+    </div>
+
+    <dl class="rate-facts">
+      <div><dt>单次运行</dt><dd>约 5 s</dd></div>
+      <div><dt>重复次数</dt><dd>3 次</dd></div>
+      <div><dt>MG995 堵转电流</dt><dd class="pend">未记录</dd></div>
+    </dl>
+    <p class="chart-empty">成功率按整轮发射统计；失败样本未逐条归因。</p>
   </div>
   <aside class="notes">可以确定的数据只有红外标定的两个读数。其余测试项必须实测后才能写结论。若现场被问到可靠性，诚实回答：尚未完成系统测试。</aside>
 </section>
@@ -498,7 +512,7 @@
   </div>
 
   <ol class="lim-list">
-    <li data-step="1"><span>01</span><p>尚无系统实测数据，性能与可靠性结论待补。</p></li>
+    <li data-step="1"><span>01</span><p>实测样本有限：3 次运行、20–30 发，失败 2–3 次未逐条归因。</p></li>
     <li data-step="2"><span>02</span><p>MG995 堵转电流与电源余量未经测量，上膛扭矩问题未量化。</p></li>
     <li data-step="3"><span>03</span><p>机械寿命与磨损未评估，连续运行后的间隙与松动未知。</p></li>
     <li data-step="4"><span>04</span><p>开环定时控制，无角度或电流反馈；超时仅跳过一发，没有声光报警。</p></li>
@@ -555,11 +569,11 @@
 </nav>
 <div class="notes-panel" id="notesPanel" hidden><b>演讲者备注</b><p id="notesText"></p></div>
 
-<script src="vendor/three.min.js?v=20261225"></script>
-<script src="js/data.js?v=20261225"></script>
-<script src="js/navigation.js?v=20261225"></script>
-<script src="js/animations.js?v=20261225"></script>
-<script src="js/three-scene.js?v=20261225"></script>
-<script src="js/app.js?v=20261225"></script>
+<script src="vendor/three.min.js?v=20261226"></script>
+<script src="js/data.js?v=20261226"></script>
+<script src="js/navigation.js?v=20261226"></script>
+<script src="js/animations.js?v=20261226"></script>
+<script src="js/three-scene.js?v=20261226"></script>
+<script src="js/app.js?v=20261226"></script>
 </body>
 </html>

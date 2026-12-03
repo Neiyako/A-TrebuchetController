@@ -301,6 +301,21 @@
 .s-val .bars { position: relative; height: 380px; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 .s-val .bar { position: absolute; bottom: 0; width: 36px; background: var(--blue); transform: scaleY(0); transform-origin: bottom; transition: transform 1s var(--ease); }
 .s-val .bar.is-on { transform: scaleY(1); }
+.s-val .rate b { display: block; font-family: var(--font-latin); font-weight: 300; font-size: 132px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
+.s-val .rate b span { font-size: 56px; color: var(--blue); margin-left: 6px; }
+.s-val .rate-bar { display: flex; width: 100%; height: 12px; margin: 24px 0 14px; background: var(--line); }
+.s-val .rate-bar i { display: block; height: 100%; }
+.s-val .rate-bar .ok { background: var(--blue); }
+.s-val .rate-bar .ng { background: var(--orange); }
+.s-val .rate-legend { display: flex; gap: 26px; margin: 0; font-size: 16px; color: var(--ink-2); }
+.s-val .rate-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: 1px; }
+.s-val .dot-ok { background: var(--blue); }
+.s-val .dot-ng { background: var(--orange); }
+.s-val .rate-facts { margin: 30px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.s-val .rate-facts > div { display: flex; justify-content: space-between; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.s-val .rate-facts dt { font-size: 18px; color: var(--ink-2); }
+.s-val .rate-facts dd { margin: 0; font-family: var(--font-mono); font-size: 20px; }
+.s-val .rate-facts dd.pend { color: var(--orange); }
 .s-val .chart-empty { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 .s-val .chart-empty code { font-size: 14px; }
 
