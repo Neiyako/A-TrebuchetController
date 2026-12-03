@@ -1,13 +1,28 @@
 # TrebuchetController
 
-Arduino Uno R3 投石车控制固件。当前 v0.1 只做红外监测、状态机与软件故障锁定，不驱动舵机。
+Arduino Uno R3 投石车控制系统。
+
+## 最终版（2026-12-03）
+
+整机实测使用的控制固件与接线以以下两份为准：
+
+- 控制固件：[firmware/TrebuchetController_Final](firmware/TrebuchetController_Final/TrebuchetController_Final.ino) —— 三发自动循环，D7 投球 / D8 蓄力 / D9 卡扣，A0 模拟红外
+- 接线标准：[docs/Final_Wiring_Standard.md](docs/Final_Wiring_Standard.md)（v4.0）
+- 答辩演示：[presentation/index.html](presentation/index.html)（离线运行，操作见 [presentation/README.md](presentation/README.md)）
+
+> v3.1 接口基线与仓库根目录的 v0.1 固件为早期监测骨架，引脚分配（D5 / D6 / D9、D2 数字红外）已被最终版取代，保留作历史记录。
+
+## 早期固件（v0.1）
+
+仓库根目录的 `TrebuchetController.ino` 与 `src/` 为 v0.1：只做红外监测、状态机与软件故障锁定，不驱动舵机。
 
 ## 文档
 
-- [接口与接线规范](docs/TrebuchetController_Interface_Wiring_Spec.md)：引脚、双电源域、舵机供电、急停、连接器、BOM 与上电调试
+- [最终接线标准](docs/Final_Wiring_Standard.md)：最终版引脚、拓展版位置、供电与上电检查
+- [接口与接线规范](docs/TrebuchetController_Interface_Wiring_Spec.md)：v3.1 历史基线（引脚分配已过时）
 - 安全底线：软件停止不等于硬件断电；舵机必须使用独立电源和实体急停
 
-## 接口基线（v3.1）
+## 接口基线（v3.1，已过时）
 
 当前硬件：2× SG90 9g、1× MG995、1× HW-870、1× Sensor Shield V5.0 **拓展版**（数字 3 针排 + 模拟/IIC/POWER/无线扩展口）。
 

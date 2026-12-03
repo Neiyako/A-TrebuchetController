@@ -1,5 +1,7 @@
 # TrebuchetController 接口与接线规范
 
+> **已过时**：本文第 3.1 节的引脚分配（D5 / D6 / D9、D2 数字红外）已被整机实测版本取代。最终接线以 [Final_Wiring_Standard.md](Final_Wiring_Standard.md)（v4.0）为准；本文其余章节（供电、连接器、急停、BOM）仍适用。
+
 - 文档版本：v3.1（接口冻结基线，同步 Sensor Shield V5.0 拓展版扩展口）
 - 控制板：Arduino Uno R3（ATmega328P，5 V 逻辑）
 - 当前硬件：2× SG90 9g 微型舵机、1× MG995 高扭矩舵机、1× HW-870 红外模块、1× Sensor Shield V5.0 拓展版

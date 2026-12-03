@@ -1,0 +1,86 @@
+/* ==========================================================
+   typography.css — 字体层级
+   Latin：Helvetica Neue（macOS 系统字体，离线可用）
+   中文：PingFang SC（macOS 系统字体）；Windows 回退 Microsoft YaHei
+   数字与编号：SF Mono / Menlo
+   ========================================================== */
+
+/* 超大英文标题 */
+.cover-title {
+  position: absolute;
+  left: 112px;
+  top: 226px;
+  margin: 0;
+  font-family: var(--font-latin);
+  font-weight: 700;
+  font-size: 170px;
+  line-height: .86;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+
+/* 章节大标题（中文） */
+.h-xl {
+  margin: 0;
+  font-family: var(--font-cn);
+  font-weight: 600;
+  font-size: 92px;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.kicker {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.lead {
+  margin: 0 0 22px;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.body {
+  margin: 0 0 18px;
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.fine {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.muted { color: var(--ink-2); }
+
+code {
+  font-family: var(--font-mono);
+  font-size: .86em;
+  padding: 1px 6px;
+  background: rgba(49, 94, 133, .08);
+  color: var(--blue);
+}
+
+/* SVG 文字 */
+.svg-title { font-family: var(--font-latin); font-weight: 700; font-size: 34px; letter-spacing: -.02em; }
+.svg-lbl   { font-family: var(--font-cn); font-weight: 500; font-size: 26px; fill: var(--ink); }
+.svg-lbl-s { font-family: var(--font-mono); font-size: 16px; letter-spacing: .12em; fill: var(--ink-2); text-transform: uppercase; }
+.svg-sub   { font-family: var(--font-cn); font-weight: 300; font-size: 20px; fill: var(--ink-2); }
+.svg-tag   { font-family: var(--font-mono); font-size: 18px; fill: var(--blue); }
+.svg-fine  { font-family: var(--font-mono); font-size: 15px; letter-spacing: .04em; fill: var(--ink-2); }
+
+/* 流程图文字 */
+.node .nt { font-family: var(--font-cn); font-weight: 600; font-size: 30px; fill: var(--ink); }
+.node .ns { font-family: var(--font-mono); font-size: 18px; fill: var(--ink-2); }
+.yes, .no { font-family: var(--font-mono); font-size: 18px; fill: var(--blue); }

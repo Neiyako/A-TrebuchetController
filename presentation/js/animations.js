@@ -1,0 +1,40 @@
+/* ==========================================================
+   animations.js — 与步骤联动的工程动画与数据呈现
+   - 工作原理时间轨：随步骤推进填充进度线
+   - 实验验证：从 data.js 读取实测值绘制柱状图；无数据时保持“待录入”
+   - 优化页：读取 data.js 的前后对比，填入“结果”栏
+   - 视频缺失时显示占位提示
+   ========================================================== */
+(function () {
+  const D = window.PRESENTATION_DATA || {};
+
+  // ---------- 优化页：结果栏 ----------
+  const opt = (D.optimization) || {};
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const key = el.dataset.field.replace('opt-', '');
+    const map = { mg: 'mg', '5v': 'v5', mech: 'mech', ir: 'ir' };
+    const v = opt[map[key]];
+    if (v && v.before !== undefined && v.after !== undefined) {
+      el.textContent = `改良前 ${v.before} → 改良后 ${v.after}${v.unit ? ' ' + v.unit : ''}`;
+      el.style.color = '';
+    }
+  });
+
+  // ---------- 红外标定页：阈值在数据中变化时同步 ----------
+  // （位置固定为 14–24 读数窗口；如需修改请同步 slides.css 与 index.html 的百分比）
+
+  // ---------- 步骤联动 ----------
+  const railFill = document.querySelector('.rail-fill');
+  const railStep = [0, 0.25, 0.5, 0.75, 1];
+
+  function onStep(slide, step) {
+    if (!slide) return;
+
+    if (slide.classList.contains('s-principle') && railFill) {
+      railFill.style.transform = `scaleX(${railStep[Math.min(step, 4)]})`;
+    }
+
+  }
+
+  window.Anim = { onStep };
+})();
