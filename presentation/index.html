@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>基于 Arduino 的投石车控制系统设计 · 答辩演示</title>
-<link rel="stylesheet" href="css/global.css?v=20261226">
-<link rel="stylesheet" href="css/typography.css?v=20261226">
-<link rel="stylesheet" href="css/slides.css?v=20261226">
+<link rel="stylesheet" href="css/global.css?v=20261232">
+<link rel="stylesheet" href="css/typography.css?v=20261232">
+<link rel="stylesheet" href="css/slides.css?v=20261232">
 </head>
 <body>
 
@@ -358,7 +358,7 @@
 
   <p class="kicker chal-kicker">09 / ENGINEERING CHALLENGE</p>
   <h1 class="chal-title" data-step="1">MG995<br>上膛扭矩不足</h1>
-  <p class="chal-lead" data-step="1">上膛由 D8 连续旋转舵机完成，单向运行 3000 ms 储存能量。现阶段记录显示该段动力余量不足，但尚无堵转扭矩实测数据。</p>
+  <p class="chal-lead" data-step="1">上膛由 D8 连续旋转舵机完成，单向运行 3000 ms 储存能量。现阶段记录显示该段动力余量不足，具体环节尚未定位。</p>
 
   <div class="chal-list">
     <div class="row" data-step="2"><span class="tag-ok">已确认</span><p>上膛段由 MG995 承担，固件为 1100 μs 单向运行 3000 ms。</p></div>
@@ -366,61 +366,39 @@
     <div class="row" data-step="4"><span class="tag-ref">资料范围</span><p>MG995 堵转电流资料值约 1.2–2.5 A，克隆与批次差异大，非本机实测。</p></div>
     <div class="row" data-step="5"><span class="tag-pend">待验证</span><p>候选原因：机械摩擦 / 卡滞、电源压降、减速传动负载偏大、连续舵机实际转速不可控。</p></div>
   </div>
-
-  <div class="chal-meas" data-step="6">
-    <div><span>上膛所需扭矩</span><b>待实测</b></div>
-    <div><span>MG995 可用扭矩（实际电压下）</span><b>待实测</b></div>
-    <div><span>上膛段峰值电流</span><b>未记录</b></div>
-  </div>
-  <aside class="notes">本页先说明问题，不下结论。能确认的是：上膛依赖 MG995 单向运转；无法确认的是扭矩差距有多大，这些空位要用实测补齐，不能用推测填。</aside>
+  <aside class="notes">本页先说明问题，不下结论。能确认的是上膛依赖 MG995 单向运转；尚未定位的是扭矩差在哪里，现场如实回答“原因还在查”。</aside>
 </section>
 
 <!-- ============ 10 OPTIMIZATION ============ -->
 <section class="slide s-opt" data-title="工程优化">
-  <div class="chrome"><span>10 — OPTIMIZATION</span><span>问题 · 原因 · 措施 · 结果</span></div>
+  <div class="chrome"><span>10 — OPTIMIZATION</span><span>问题 · 原因 · 措施</span></div>
 
   <p class="kicker opt-kicker">10 / OPTIMIZATION</p>
   <h2 class="h-xl opt-title">工程优化</h2>
 
   <div class="ledger">
-    <div class="lg-head"><span>问题</span><span>原因</span><span>措施</span><span>结果</span></div>
+    <div class="lg-head"><span>问题</span><span>原因</span><span>措施</span></div>
     <div class="lg-row" data-step="1">
       <span>MG995 负载能力不足</span>
       <span class="pend">待验证 · 需堵转实测</span>
       <span>规范方案：MG995 走独立 5 V 母线，18 AWG 支路，XT30 / 螺钉端子连接（待按实物确认）</span>
-      <span class="res" data-field="opt-mg">改良前 / 后：待录入</span>
     </div>
     <div class="lg-row" data-step="2">
       <span>Arduino Uno 板载 5 V 供电约束</span>
       <span>Uno 5 V 引脚与 V 排针电流能力有限，不适合承担舵机电流</span>
       <span>逻辑与功率分离：舵机只取 S/G，V 排针不接舵机</span>
-      <span class="res" data-field="opt-5v">改良前 / 后：待录入</span>
     </div>
     <div class="lg-row" data-step="3">
       <span>机械受力与传动问题</span>
       <span class="pend">待验证 · 受力分析在研</span>
       <span>热熔螺母连接取代直接咬合打印件，降低滑丝风险（计划书方案）</span>
-      <span class="res" data-field="opt-mech">改良前 / 后：待录入</span>
     </div>
     <div class="lg-row" data-step="4">
       <span>触发判断可能误判</span>
       <span class="pend">推测 · 待验证：单次读数可能受瞬时干扰</span>
       <span>红外 8 次平均 + 300 ms 连续确认；超时跳过；参数集中在常量区</span>
-      <span class="res" data-field="opt-ir">改良前 / 后：待录入</span>
     </div>
   </div>
-
-  <svg class="force-svg" viewBox="0 0 360 240" data-step="5" aria-label="受力示意">
-    <line x1="30" y1="200" x2="330" y2="200" stroke="#68717B" stroke-width="1"/>
-    <polygon points="170,200 190,200 180,178" fill="#20252B"/>
-    <line x1="40" y1="120" x2="320" y2="60" stroke="#315E85" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="180" cy="178" r="4" fill="#F5F5F2" stroke="#20252B" stroke-width="1.5"/>
-    <line x1="90" y1="104" x2="90" y2="50" stroke="#D17A36" stroke-width="2" marker-end="url(#fh)"/>
-    <defs><marker id="fh" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#D17A36"/></marker></defs>
-    <text x="100" y="46" class="svg-fine" fill="#D17A36">F 驱动力</text>
-    <text x="196" y="196" class="svg-fine">支点</text>
-    <text x="30" y="234" class="svg-fine">受力分析示意 · 非实测，力臂未标定</text>
-  </svg>
   <aside class="notes">问题—原因—措施—结果是整页主线。目前可确认的措施是电源分离与参数集中；“结果”一栏需要按实测数据填写，未填写前不得宣布改良有效。</aside>
 </section>
 
@@ -451,8 +429,6 @@
       <tr><td>红外有球读数</td><td>球放置到位</td><td>约 17</td><td><span class="st-ok">已记录</span></td></tr>
       <tr><td>单次运行</td><td>完整动作序列</td><td>约 5 s，重复 3 次</td><td><span class="st-ok">已记录</span></td></tr>
       <tr><td>发射成功率</td><td>20–30 发</td><td>≥90%，失败 2–3 次</td><td><span class="st-ok">已记录</span></td></tr>
-      <tr><td>MG995 堵转电流</td><td>单只</td><td class="pend">未记录</td><td><span class="st-pend">未测</span></td></tr>
-      <tr><td>连续运行考核</td><td>长时间多轮</td><td class="pend">未开展</td><td><span class="st-pend">未测</span></td></tr>
     </tbody>
   </table>
 
@@ -471,7 +447,6 @@
     <dl class="rate-facts">
       <div><dt>单次运行</dt><dd>约 5 s</dd></div>
       <div><dt>重复次数</dt><dd>3 次</dd></div>
-      <div><dt>MG995 堵转电流</dt><dd class="pend">未记录</dd></div>
     </dl>
     <p class="chart-empty">成功率按整轮发射统计；失败样本未逐条归因。</p>
   </div>
@@ -480,16 +455,12 @@
 
 <!-- ============ 12 FINAL PROTOTYPE ============ -->
 <section class="slide s-final" data-title="最终样机">
-  <div class="chrome"><span>12 — FINAL PROTOTYPE</span><span>运行视频 · 核心成果</span></div>
+  <div class="chrome"><span>12 — FINAL PROTOTYPE</span><span>整机实拍 · 核心成果</span></div>
 
-  <div class="video-frame" data-step="1">
-    <video id="runVideo" preload="metadata" poster="assets/images/real_device_land.jpg" src="assets/videos/run.mp4"></video>
-    <div class="video-missing" id="videoMissing">
-      <b>运行视频未放入</b>
-      <p>当前显示为整机实拍；把测试视频保存为 <code>presentation/assets/videos/run.mp4</code> 后刷新即可播放。</p>
-    </div>
-  </div>
-  <figcaption class="video-cap" data-step="1">图 12 · 整机实拍（运行视频待放入）</figcaption>
+  <figure class="video-frame" data-step="1">
+    <img src="assets/images/real_device_land.jpg" alt="整机实物：三舵机、拓展板与亚克力底板">
+    <figcaption class="video-cap">图 12 · 整机实拍 · 实验台</figcaption>
+  </figure>
 
   <p class="kicker fin-kicker">12 / FINAL PROTOTYPE</p>
   <h2 class="h-xl fin-title">核心成果</h2>
@@ -569,11 +540,11 @@
 </nav>
 <div class="notes-panel" id="notesPanel" hidden><b>演讲者备注</b><p id="notesText"></p></div>
 
-<script src="vendor/three.min.js?v=20261226"></script>
-<script src="js/data.js?v=20261226"></script>
-<script src="js/navigation.js?v=20261226"></script>
-<script src="js/animations.js?v=20261226"></script>
-<script src="js/three-scene.js?v=20261226"></script>
-<script src="js/app.js?v=20261226"></script>
+<script src="vendor/three.min.js?v=20261232"></script>
+<script src="js/data.js?v=20261232"></script>
+<script src="js/navigation.js?v=20261232"></script>
+<script src="js/animations.js?v=20261232"></script>
+<script src="js/three-scene.js?v=20261232"></script>
+<script src="js/app.js?v=20261232"></script>
 </body>
 </html>

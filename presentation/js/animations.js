@@ -23,19 +23,6 @@
   // ---------- 红外标定页：阈值在数据中变化时同步 ----------
   // （位置固定为 14–24 读数窗口；如需修改请同步 slides.css 与 index.html 的百分比）
 
-  // ---------- 视频缺失占位 ----------
-  const video = document.getElementById('runVideo');
-  const missing = document.getElementById('videoMissing');
-  if (video && missing) {
-    video.addEventListener('error', () => missing.classList.add('show'));
-    video.addEventListener('loadedmetadata', () => {
-      missing.classList.remove('show');
-      video.controls = true;   // 视频可用时才显示播放控件
-    });
-    // file:// 下缺失文件有时不触发 error，此处兜底检查
-    if (video.networkState === 3) missing.classList.add('show');
-  }
-
   // ---------- 步骤联动 ----------
   const railFill = document.querySelector('.rail-fill');
   const railStep = [0, 0.25, 0.5, 0.75, 1];
