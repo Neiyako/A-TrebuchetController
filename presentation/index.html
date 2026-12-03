@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>基于 Arduino 的投石车控制系统设计 · 答辩演示</title>
-<link rel="stylesheet" href="css/global.css?v=20261232">
-<link rel="stylesheet" href="css/typography.css?v=20261232">
-<link rel="stylesheet" href="css/slides.css?v=20261232">
+<link rel="stylesheet" href="css/global.css?v=20261234">
+<link rel="stylesheet" href="css/typography.css?v=20261234">
+<link rel="stylesheet" href="css/slides.css?v=20261234">
 </head>
 <body>
 
@@ -484,18 +484,15 @@
 
   <ol class="lim-list">
     <li data-step="1"><span>01</span><p>实测样本有限：3 次运行、20–30 发，失败 2–3 次未逐条归因。</p></li>
-    <li data-step="2"><span>02</span><p>MG995 堵转电流与电源余量未经测量，上膛扭矩问题未量化。</p></li>
-    <li data-step="3"><span>03</span><p>机械寿命与磨损未评估，连续运行后的间隙与松动未知。</p></li>
-    <li data-step="4"><span>04</span><p>开环定时控制，无角度或电流反馈；超时仅跳过一发，没有声光报警。</p></li>
-    <li data-step="5"><span>05</span><p>整机未完成连续运行考核，多轮后的温升与异常复位情况未知。</p></li>
+    <li data-step="2"><span>02</span><p>机械寿命与磨损未评估，连续运行后的间隙与松动未知。</p></li>
+    <li data-step="3"><span>03</span><p>开环定时控制，无角度或电流反馈；超时仅跳过一发，没有声光报警。</p></li>
   </ol>
 
-  <div class="lim-next" data-step="6">
+  <div class="lim-next" data-step="4">
     <p class="kicker">FUTURE WORK</p>
     <ul>
       <li>测量 MG995 堵转扭矩与峰值电流，确定电源与减速比</li>
       <li>增加角度 / 电流反馈，将时序控制改为状态反馈</li>
-      <li>完成 N 次重复性测试并记录失败样本</li>
       <li>超时加入 LED 或蜂鸣提示，并接入硬件急停</li>
       <li>以最终固件为准，同步接口规范与接线表的引脚分配</li>
     </ul>
@@ -540,11 +537,11 @@
 </nav>
 <div class="notes-panel" id="notesPanel" hidden><b>演讲者备注</b><p id="notesText"></p></div>
 
-<script src="vendor/three.min.js?v=20261232"></script>
-<script src="js/data.js?v=20261232"></script>
-<script src="js/navigation.js?v=20261232"></script>
-<script src="js/animations.js?v=20261232"></script>
-<script src="js/three-scene.js?v=20261232"></script>
-<script src="js/app.js?v=20261232"></script>
+<script src="vendor/three.min.js?v=20261234"></script>
+<script src="js/data.js?v=20261234"></script>
+<script src="js/navigation.js?v=20261234"></script>
+<script src="js/animations.js?v=20261234"></script>
+<script src="js/three-scene.js?v=20261234"></script>
+<script src="js/app.js?v=20261234"></script>
 </body>
 </html>
