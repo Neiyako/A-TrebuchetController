@@ -1,0 +1,352 @@
+/* ==========================================================
+   slides.css — 每一页的独立构图（绝对定位于 1920×1080 网格）
+   网格：左右边距 120px，内容宽 1680px
+   ========================================================== */
+
+/* ---------- 01 封面：巨型标题 + 斜切式实物构图 ---------- */
+.s-cover .cover-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+.s-cover .cover-kicker {
+  position: absolute; left: 120px; top: 184px;
+  font-family: var(--font-mono); font-size: 16px; letter-spacing: .2em; color: var(--ink-2);
+}
+.s-cover .cover-cn {
+  position: absolute; left: 120px; top: 582px; width: 760px; margin: 0;
+  font-weight: 400; font-size: 44px; line-height: 1.35; letter-spacing: .01em;
+}
+.s-cover .cover-rule {
+  position: absolute; left: 120px; top: 700px; width: 120px; height: 4px; background: var(--orange);
+}
+.s-cover .cover-photo {
+  position: absolute; left: 1000px; top: 430px; width: 920px; height: 610px; margin: 0; overflow: hidden;
+}
+.s-cover .cover-photo img {
+  width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
+}
+.s-cover .cover-photo figcaption {
+  position: absolute; left: 0; bottom: 0;
+  font-family: var(--font-mono); font-size: 14px; color: var(--ink-2); letter-spacing: .04em;
+}
+.s-cover .cover-team {
+  position: absolute; left: 120px; top: 872px; width: 780px; margin: 0;
+  display: grid; grid-template-columns: 390px 390px; gap: 0;
+  border-top: 1px solid var(--ink);
+}
+.s-cover .cover-team > div { padding: 18px 20px 0 0; }
+.s-cover .cover-team dt {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+}
+.s-cover .cover-team dd { margin: 8px 0 4px; font-size: 30px; font-weight: 600; }
+.s-cover .cover-team span { font-size: 16px; color: var(--ink-2); }
+
+/* ---------- 02 概览：左文右阶梯式需求 ---------- */
+.s-overview .ov-head { position: absolute; left: 120px; top: 170px; width: 720px; }
+.s-overview .ov-body { position: absolute; left: 120px; top: 560px; width: 620px; }
+.s-overview .ov-req {
+  position: absolute; left: 900px; top: 170px; width: 900px; margin: 0; padding: 0; list-style: none;
+}
+.s-overview .ov-req li {
+  display: flex; gap: 36px; align-items: flex-start;
+  height: 200px; padding: 34px 0 0; border-top: 1px solid var(--line);
+}
+.s-overview .ov-req li:nth-child(2) { margin-left: 120px; }
+.s-overview .ov-req li:nth-child(3) { margin-left: 0; }
+.s-overview .ov-req li:nth-child(4) { margin-left: 120px; }
+.s-overview .ov-req .n {
+  font-family: var(--font-mono); font-size: 64px; font-weight: 300; color: var(--blue); line-height: 1; min-width: 110px;
+}
+.s-overview .ov-req h3 { margin: 4px 0 12px; font-size: 40px; font-weight: 600; }
+.s-overview .ov-req p { margin: 0; font-size: 24px; line-height: 1.6; color: var(--ink-2); font-weight: 300; }
+
+/* ---------- 03 架构：左文右图 ---------- */
+.s-arch .arch-text { position: absolute; left: 120px; top: 170px; width: 470px; }
+.s-arch .arch-text .body { font-size: 24px; }
+.s-arch .arch-legend { list-style: none; padding: 0; margin: 28px 0 24px; font-size: 20px; }
+.s-arch .arch-legend li { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--ink); }
+.s-arch .lg-sig, .s-arch .lg-pwr { display: inline-block; width: 44px; height: 0; border-top: 2px solid var(--blue); }
+.s-arch .lg-pwr { border-top: 2px dashed var(--orange); }
+.s-arch .arch-svg { position: absolute; left: 600px; top: 160px; width: 1200px; height: 808px; }
+
+/* ---------- 04 机械设计：主视图 + 两个副视图 + 层级 ---------- */
+.s-mech .mech-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-mech .mech-title { position: absolute; left: 120px; top: 184px; }
+.s-mech .mech-main {
+  position: absolute; left: 120px; top: 300px; width: 640px; height: 640px; margin: 0;
+  display: flex; flex-direction: column; align-items: flex-start;
+  border-top: 1px solid var(--ink);
+}
+.s-mech .mech-main img { width: 100%; height: 560px; object-fit: contain; mix-blend-mode: multiply; }
+.s-mech .mech-sub { position: absolute; margin: 0; top: 300px; width: 330px; height: 300px; border-top: 1px solid var(--ink); }
+.s-mech .mech-sub.s-b { left: 820px; }
+.s-mech .mech-sub.s-d { left: 1190px; }
+.s-mech .mech-sub img { width: 100%; height: 250px; object-fit: contain; mix-blend-mode: multiply; }
+.s-mech figcaption {
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: .04em; color: var(--ink-2); padding-top: 10px;
+}
+.s-mech .mech-layers {
+  position: absolute; left: 820px; top: 660px; width: 700px; margin: 0; padding: 0; list-style: none;
+}
+.s-mech .mech-layers li { display: flex; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.s-mech .mech-layers li span { font-family: var(--font-mono); font-size: 26px; color: var(--orange); min-width: 40px; }
+.s-mech .mech-layers h4 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
+.s-mech .mech-layers p { margin: 0; font-size: 20px; line-height: 1.55; color: var(--ink-2); font-weight: 300; }
+.s-mech .mech-note {
+  position: absolute; left: 1560px; top: 330px; width: 250px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-2);
+}
+
+/* ---------- 05 工作原理：水平时间轨 ---------- */
+.s-principle .prin-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-principle .prin-title { position: absolute; left: 120px; top: 184px; }
+.s-principle .prin-sub {
+  position: absolute; left: 120px; top: 310px; margin: 0; font-size: 24px; color: var(--ink-2); font-weight: 300;
+}
+.s-principle .rail { position: absolute; left: 120px; top: 480px; width: 1680px; height: 480px; }
+.s-principle .rail-line {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--line);
+}
+.s-principle .rail-fill {
+  position: absolute; left: 0; top: -1px; width: 100%; height: 4px; background: var(--blue);
+  transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease);
+}
+.s-principle .rail-fill.f1 { transform: scaleX(.25); }
+.s-principle .rail-fill.f2 { transform: scaleX(.5); }
+.s-principle .rail-fill.f3 { transform: scaleX(.75); }
+.s-principle .rail-fill.f4 { transform: scaleX(1); }
+.s-principle .stn { position: absolute; top: 0; width: 380px; }
+.s-principle .stn::before {
+  content: ""; position: absolute; left: 0; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--blue);
+}
+.s-principle .stn.s1 { left: 0; }
+.s-principle .stn.s2 { left: 430px; }
+.s-principle .stn.s3 { left: 860px; }
+.s-principle .stn.s4 { left: 1290px; }
+.s-principle .stn-n { display: block; margin-top: 34px; font-family: var(--font-mono); font-size: 20px; color: var(--orange); letter-spacing: .1em; }
+.s-principle .stn h3 { margin: 14px 0 12px; font-size: 64px; font-weight: 600; letter-spacing: -.02em; }
+.s-principle .stn-hd { margin: 0 0 16px; font-family: var(--font-mono); font-size: 17px; color: var(--blue); letter-spacing: .04em; }
+.s-principle .stn dl { display: grid; grid-template-columns: 120px 1fr; margin: 0 0 16px; font-size: 20px; }
+.s-principle .stn dt { color: var(--ink-2); padding: 4px 0; border-top: 1px solid var(--line); }
+.s-principle .stn dd { margin: 0; padding: 4px 0; font-family: var(--font-mono); border-top: 1px solid var(--line); }
+.s-principle .stn p:last-child { margin: 0; font-size: 21px; line-height: 1.6; color: var(--ink-2); font-weight: 300; }
+
+/* ---------- 06 硬件：左文右表 + 供电域 ---------- */
+.s-hw .hw-text { position: absolute; left: 120px; top: 170px; width: 560px; }
+.s-hw .hw-text .body { font-size: 24px; }
+.s-hw .hw-table {
+  position: absolute; left: 760px; top: 170px; width: 1040px; border-collapse: collapse; font-size: 22px;
+}
+.s-hw .hw-table th {
+  text-align: left; font-family: var(--font-mono); font-size: 14px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-2); font-weight: 400; padding: 0 16px 14px 0; border-bottom: 2px solid var(--ink);
+}
+.s-hw .hw-table td { padding: 20px 16px 20px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.s-hw .hw-table td:first-child { font-family: var(--font-mono); font-size: 28px; color: var(--blue); width: 120px; }
+.s-hw .hw-power {
+  position: absolute; left: 760px; top: 640px; width: 1040px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.s-hw .hw-power > div { padding: 26px 26px 26px 0; border-top: 3px solid var(--blue); }
+.s-hw .hw-power .pwr-orange { border-top-color: var(--orange); }
+.s-hw .hw-power span { display: block; font-family: var(--font-mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
+.s-hw .hw-power p { margin: 0; font-size: 24px; line-height: 1.6; font-weight: 400; }
+.s-hw .hw-fine { position: absolute; left: 760px; top: 880px; width: 1040px; }
+
+/* ---------- 07 控制系统：参数标尺 ---------- */
+.s-ctrl .ctrl-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-ctrl .ctrl-title { position: absolute; left: 120px; top: 184px; }
+.s-ctrl .ctrl-mode { position: absolute; left: 1000px; top: 170px; width: 800px; }
+.s-ctrl .mode-row { display: grid; grid-template-columns: 240px 1fr; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
+.s-ctrl .mode-row:last-child { border-bottom: 1px solid var(--line); }
+.s-ctrl .mode-row span { font-family: var(--font-mono); font-size: 16px; letter-spacing: .04em; color: var(--ink-2); }
+.s-ctrl .mode-row p { margin: 0; font-size: 22px; line-height: 1.6; font-weight: 300; }
+.s-ctrl .mode-row.on span { color: var(--orange); }
+
+.s-ctrl .scale { position: absolute; left: 120px; width: 1680px; height: 150px; }
+.s-ctrl .scale-d7 { top: 420px; }
+.s-ctrl .scale-d8 { top: 600px; }
+.s-ctrl .scale-d9 { top: 780px; }
+.s-ctrl .scale header { display: flex; align-items: baseline; gap: 22px; margin-bottom: 26px; }
+.s-ctrl .scale header b { font-size: 30px; font-weight: 600; }
+.s-ctrl .scale header span { font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); letter-spacing: .04em; }
+.s-ctrl .scale p { margin: 18px 0 0; font-size: 20px; color: var(--ink-2); font-weight: 300; }
+.s-ctrl .ruler { position: relative; height: 40px; border-bottom: 1px solid var(--ink); margin-top: 0; }
+.s-ctrl .tick {
+  position: absolute; bottom: -1px; width: 1px; height: 14px; background: var(--ink); transform: translateX(-.5px);
+}
+.s-ctrl .tick em {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-mono); font-style: normal; font-size: 16px; white-space: nowrap; color: var(--ink);
+}
+.s-ctrl .band, .s-ctrl .band-cw, .s-ctrl .band-ccw {
+  position: absolute; top: 46px; height: 8px; background: var(--blue); opacity: .85;
+}
+.s-ctrl .band-cw { background: var(--orange); }
+.s-ctrl .band-ccw { background: var(--blue); }
+.s-ctrl .knob {
+  position: absolute; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--orange); transform: translateX(-50%);
+}
+.s-ctrl .scale-d9 .knob { left: 0 !important; }
+.s-ctrl .scale-d9 .tick:nth-child(2) em { transform: translateX(-100%); }
+.s-ctrl .scale-d9 .tick:nth-child(2) { }
+.s-ctrl .scale-d9 .tick:nth-child(2) em { left: auto; right: 0; transform: none; }
+.s-ctrl .scale-d9 .tick:first-child em { left: 0; transform: none; }
+.s-ctrl .scale-d8 .tick:first-child em { left: 0; transform: none; }
+.s-ctrl .scale-d8 .tick:last-child em { left: auto; right: 0; transform: none; }
+
+/* ---------- 08 流程图 ---------- */
+.s-seq .seq-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-seq .seq-title { position: absolute; left: 120px; top: 184px; }
+.s-seq .seq-svg { position: absolute; left: 120px; top: 330px; width: 1680px; height: 640px; }
+.s-seq .node rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.s-seq .node polygon { fill: var(--paper); stroke: var(--blue); stroke-width: 1.5; }
+.s-seq .node.end rect { fill: var(--ink); stroke: var(--ink); }
+.s-seq .node.end .nt { fill: var(--bg); }
+.s-seq .node.end .ns { fill: #A9B0B8; }
+.s-seq .node.dec .nt { font-size: 26px; }
+.s-seq .flow { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
+.s-seq .loop { fill: none; stroke: var(--orange); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.s-seq .node[data-step].is-on rect,
+.s-seq .node[data-step].is-on polygon { stroke: var(--orange); stroke-width: 2.4; }
+
+/* ---------- 09 工程挑战：大标题 + 证据分级 ---------- */
+.s-chal .chal-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-chal .chal-title {
+  position: absolute; left: 112px; top: 200px; margin: 0; font-weight: 600; font-size: 150px; line-height: .98; letter-spacing: -.04em;
+}
+.s-chal .chal-lead {
+  position: absolute; left: 120px; top: 600px; width: 760px; margin: 0; font-size: 26px; line-height: 1.7; font-weight: 300;
+}
+.s-chal .chal-list { position: absolute; left: 1000px; top: 170px; width: 800px; }
+.s-chal .chal-list .row {
+  display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line);
+}
+.s-chal .chal-list .row:last-child { border-bottom: 1px solid var(--line); }
+.s-chal .chal-list p { margin: 0; font-size: 22px; line-height: 1.6; font-weight: 300; }
+.s-chal .tag-ok, .s-chal .tag-ref, .s-chal .tag-pend {
+  align-self: start; font-family: var(--font-mono); font-size: 14px; letter-spacing: .06em; padding: 4px 8px; border: 1px solid; justify-self: start; white-space: nowrap;
+}
+.s-chal .tag-ok { color: var(--blue); border-color: var(--blue); }
+.s-chal .tag-ref { color: var(--ink-2); border-color: var(--ink-2); }
+.s-chal .tag-pend { color: var(--orange); border-color: var(--orange); }
+.s-chal .chal-meas {
+  position: absolute; left: 120px; top: 830px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.s-chal .chal-meas > div { padding: 22px 24px 0 0; border-top: 1px dashed var(--ink-2); }
+.s-chal .chal-meas span { display: block; font-size: 20px; color: var(--ink-2); margin-bottom: 14px; }
+.s-chal .chal-meas b { font-family: var(--font-mono); font-size: 40px; font-weight: 400; color: var(--orange); letter-spacing: .02em; }
+
+/* ---------- 10 优化：问题—原因—措施—结果 账本 ---------- */
+.s-opt .opt-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-opt .opt-title { position: absolute; left: 120px; top: 184px; }
+.s-opt .ledger { position: absolute; left: 120px; top: 330px; width: 1680px; font-size: 22px; }
+.s-opt .lg-head, .s-opt .lg-row {
+  display: grid; grid-template-columns: 300px 400px 560px 420px; gap: 24px;
+}
+.s-opt .lg-head span {
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+  padding-bottom: 12px; border-bottom: 2px solid var(--ink);
+}
+.s-opt .lg-row { padding: 20px 0; border-bottom: 1px solid var(--line); line-height: 1.5; font-weight: 300; }
+.s-opt .lg-row > span:first-child { font-weight: 600; font-size: 24px; }
+.s-opt .pend { color: var(--orange); }
+.s-opt .res { font-family: var(--font-mono); font-size: 16px; color: var(--ink-2); border-left: 2px dashed var(--ink-2); padding-left: 14px; }
+.s-opt .force-svg { position: absolute; left: 1420px; top: 790px; width: 380px; height: 253px; }
+.s-opt .force-svg text { font-size: 16px; }
+
+/* ---------- 11 实验验证 ---------- */
+.s-val .val-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-val .val-title { position: absolute; left: 120px; top: 184px; }
+.s-val .ir-scale { position: absolute; left: 120px; top: 330px; width: 1000px; }
+.s-val .ir-scale header { display: flex; gap: 22px; align-items: baseline; margin-bottom: 70px; }
+.s-val .ir-scale header b { font-size: 28px; font-weight: 600; }
+.s-val .ir-scale header span { font-family: var(--font-mono); font-size: 14px; color: var(--ink-2); }
+.s-val .ir-track { position: relative; height: 70px; border-bottom: 1px solid var(--ink); margin: 0 0 16px; }
+.s-val .zone-ball { position: absolute; left: 0; width: 40%; top: 0; height: 70px; background: rgba(49, 94, 133, .10); }
+.s-val .thr { position: absolute; top: -20px; height: 90px; width: 2px; background: var(--orange); }
+.s-val .thr-lb { position: absolute; top: -48px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 15px; color: var(--orange); white-space: nowrap; }
+.s-val .pt { position: absolute; top: 0; width: 1px; height: 70px; background: var(--ink); }
+.s-val .pt em { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); font-style: normal; font-family: var(--font-mono); font-size: 17px; white-space: nowrap; }
+.s-val .ir-labels {
+  display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 14px; color: var(--ink-2);
+}
+.s-val .ir-scale > p { margin: 44px 0 0; font-size: 21px; line-height: 1.6; color: var(--ink-2); font-weight: 300; }
+.s-val .val-table { position: absolute; left: 120px; top: 716px; width: 1000px; border-collapse: collapse; font-size: 20px; }
+.s-val .val-table th {
+  text-align: left; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-2); font-weight: 400; padding: 0 14px 10px 0; border-bottom: 2px solid var(--ink);
+}
+.s-val .val-table td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+.s-val .val-table td.pend { color: var(--ink-2); font-family: var(--font-mono); font-size: 16px; }
+.s-val .st-ok, .s-val .st-pend { font-family: var(--font-mono); font-size: 14px; }
+.s-val .st-ok { color: var(--blue); }
+.s-val .st-pend { color: var(--orange); }
+.s-val .val-chart {
+  position: absolute; left: 1240px; top: 330px; width: 560px; height: 580px; border-top: 1px solid var(--ink); padding-top: 18px;
+}
+.s-val .val-chart header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+.s-val .val-chart header b { font-size: 24px; font-weight: 600; }
+.s-val .val-chart header span { font-family: var(--font-mono); font-size: 14px; color: var(--ink-2); }
+.s-val .bars { position: relative; height: 380px; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.s-val .bar { position: absolute; bottom: 0; width: 36px; background: var(--blue); transform: scaleY(0); transform-origin: bottom; transition: transform 1s var(--ease); }
+.s-val .bar.is-on { transform: scaleY(1); }
+.s-val .chart-empty { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.s-val .chart-empty code { font-size: 14px; }
+
+/* ---------- 12 最终样机 ---------- */
+.s-final .video-frame {
+  position: absolute; left: 120px; top: 170px; width: 1100px; height: 619px; background: #20252B; overflow: hidden;
+}
+.s-final .video-frame video { width: 100%; height: 100%; display: block; background: #20252B; }
+.s-final .video-missing {
+  position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; gap: 12px; padding: 48px;
+  color: var(--bg); border: 1px dashed #68717B; margin: 0;
+}
+.s-final .video-missing.show { display: flex; }
+.s-final .video-missing b { font-size: 32px; font-weight: 600; }
+.s-final .video-missing p { margin: 0; font-size: 20px; color: #A9B0B8; line-height: 1.6; }
+.s-final .video-missing code { background: rgba(245, 245, 242, .08); color: var(--bg); }
+.s-final .video-cap {
+  position: absolute; left: 120px; top: 806px; font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); margin: 0;
+}
+.s-final .fin-kicker { position: absolute; left: 1300px; top: 170px; margin: 0; }
+.s-final .fin-title { position: absolute; left: 1296px; top: 204px; margin: 0; }
+.s-final .fin-list { position: absolute; left: 1300px; top: 380px; width: 500px; margin: 0; padding: 0; list-style: none; counter-reset: f; }
+.s-final .fin-list li {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px 0 22px; border-top: 1px solid var(--line);
+}
+.s-final .fin-list li:last-child { border-bottom: 1px solid var(--line); }
+.s-final .fin-list b { font-size: 30px; font-weight: 600; }
+.s-final .fin-list span { font-size: 20px; color: var(--ink-2); font-weight: 300; line-height: 1.5; }
+
+/* ---------- 13 局限与展望 ---------- */
+.s-lim .lim-head { position: absolute; left: 120px; top: 170px; width: 640px; }
+.s-lim .lim-list { position: absolute; left: 860px; top: 170px; width: 940px; margin: 0; padding: 0; list-style: none; }
+.s-lim .lim-list li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 26px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.s-lim .lim-list li:last-child { border-bottom: 1px solid var(--line); }
+.s-lim .lim-list span { font-family: var(--font-mono); font-size: 30px; color: var(--orange); }
+.s-lim .lim-list p { margin: 0; font-size: 26px; line-height: 1.55; font-weight: 300; }
+.s-lim .lim-next { position: absolute; left: 120px; top: 520px; width: 620px; padding-top: 0; }
+.s-lim .lim-next ul { margin: 0; padding: 0; list-style: none; }
+.s-lim .lim-next li, .s-lim .lim-next ul li {
+  font-size: 23px; line-height: 1.6; padding: 16px 0 16px 34px; border-top: 1px solid var(--line); position: relative; font-weight: 300;
+}
+.s-lim .lim-next li::before { content: "→"; position: absolute; left: 0; color: var(--blue); font-family: var(--font-mono); }
+.s-lim .lim-next li:last-child { border-bottom: 1px solid var(--line); }
+
+/* ---------- 14 结束页 ---------- */
+.s-end .end-kicker { position: absolute; left: 120px; top: 150px; margin: 0; }
+.s-end .end-title {
+  position: absolute; left: 112px; top: 196px; margin: 0; font-weight: 600; font-size: 108px; line-height: 1.12; letter-spacing: -.03em;
+}
+.s-end .end-grid { position: absolute; left: 120px; top: 580px; width: 1680px; display: grid; grid-template-columns: 800px 800px; gap: 80px; }
+.s-end .end-team ul { margin: 0; padding: 0; list-style: none; }
+.s-end .end-team li { display: grid; grid-template-columns: 240px 1fr; padding: 18px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.s-end .end-team li:last-child { border-bottom: 1px solid var(--line); }
+.s-end .end-team b { font-size: 32px; font-weight: 600; }
+.s-end .end-team span { font-size: 22px; color: var(--ink-2); font-weight: 300; }
+.s-end .end-ack p { font-size: 26px; line-height: 1.7; font-weight: 300; margin: 0 0 12px; }
+.s-end .end-ack p.muted { font-size: 22px; }
+.s-end .end-qa {
+  position: absolute; left: 112px; top: 860px; font-family: var(--font-latin); font-weight: 300; font-size: 170px; line-height: 1; letter-spacing: -.04em; color: var(--blue);
+}

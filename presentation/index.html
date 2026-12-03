@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基于 Arduino 的投石车控制系统设计 · 答辩演示</title>
+<link rel="stylesheet" href="css/global.css?v=20261218">
+<link rel="stylesheet" href="css/typography.css?v=20261218">
+<link rel="stylesheet" href="css/slides.css?v=20261218">
+</head>
+<body>
+
+<div class="stage" id="stage">
+<main class="deck" id="deck">
+
+<!-- ============ 01 COVER ============ -->
+<section class="slide s-cover" data-title="封面">
+  <canvas class="cover-bg" id="coverBg" aria-hidden="true"></canvas>
+  <div class="chrome"><span>01 — COVER</span><span>JIANGSU UNIVERSITY · 基础工程训练中心</span></div>
+
+  <div class="cover-kicker" data-step="1">PROJECT · AUTOMATIC TREBUCHET</div>
+  <h1 class="cover-title" data-step="1">TREBUCHET<br>CONTROL</h1>
+  <p class="cover-cn" data-step="2">基于 Arduino 的投石车控制系统设计</p>
+  <div class="cover-rule" data-step="2"></div>
+
+  <figure class="cover-photo" data-step="3">
+    <img src="assets/images/model_c.png" alt="击发机构三维模型（SolidWorks 渲染）">
+    <figcaption>图 1 · 击发机构三维模型（SolidWorks 渲染，非实物照片）</figcaption>
+  </figure>
+
+  <dl class="cover-team" data-step="4">
+    <div><dt>组长</dt><dd>靳盛文</dd><span>自动化 · 代码与电路</span></div>
+    <div><dt>组员</dt><dd>曾振灏</dd><span>自动化 · 建模与设计</span></div>
+  </dl>
+  <aside class="notes">开场：一台由 Arduino Uno 控制的三舵机投石装置，完成三发自动循环后停止。本页主视觉为计划书中的三维模型，不是实物照片。</aside>
+</section>
+
+<!-- ============ 02 OVERVIEW ============ -->
+<section class="slide s-overview" data-title="项目概览">
+  <div class="chrome"><span>02 — PROJECT OVERVIEW</span><span>项目背景 · 目标 · 需求</span></div>
+
+  <div class="ov-head">
+    <p class="kicker">02 / BACKGROUND</p>
+    <h2 class="h-xl">项目背景与<br>设计目标</h2>
+  </div>
+
+  <div class="ov-body" data-step="1">
+    <p class="lead">投石车依靠势能储存与快速释放完成投射。手动操作难以保证每次蓄力量与释放时机一致，本项目以 Arduino Uno 为控制核心，将投射过程拆分为可重复执行的动作序列。</p>
+    <p class="body">目标不是做出“可以发射”的装置，而是让每一发的动作顺序、保持时间与停止条件都可以被定义、被复现、被检查。</p>
+  </div>
+
+  <ol class="ov-req">
+    <li data-step="2"><span class="n">01</span><div><h3>自动循环发射</h3><p>固件按三发循环执行，每发动作顺序一致，完成后停止。</p></div></li>
+    <li data-step="3"><span class="n">02</span><div><h3>球到位再蓄力</h3><p>红外读数连续 300 ms 满足阈值才进入蓄力，避免空发。</p></div></li>
+    <li data-step="4"><span class="n">03</span><div><h3>参数集中定义</h3><p>角度、脉宽、时长集中在常量区，便于逐项实测修正。</p></div></li>
+    <li data-step="5"><span class="n">04</span><div><h3>逻辑与舵机电源分离</h3><p>舵机大电流不经过 Uno 5V，按接口规范独立供电。</p></div></li>
+  </ol>
+  <aside class="notes">核心需求来自固件设计：自动、可复现、有到位判断、有停止条件。电源分离是安全与稳定性的前提，细节在第 6 页。</aside>
+</section>
+
+<!-- ============ 03 ARCHITECTURE ============ -->
+<section class="slide s-arch" data-title="系统架构">
+  <div class="chrome"><span>03 — SYSTEM ARCHITECTURE</span><span>感知 · 决策 · 执行</span></div>
+
+  <div class="arch-text">
+    <p class="kicker">03 / ARCHITECTURE</p>
+    <h2 class="h-xl">系统架构</h2>
+    <p class="body" data-step="1">系统由三层组成：红外传感器给出“球是否到位”，Uno 固件按状态顺序决策，三个舵机分别执行投球、蓄力与卡扣动作。</p>
+    <ul class="arch-legend" data-step="2">
+      <li><i class="lg-sig"></i>信号线：传感器与控制信号</li>
+      <li><i class="lg-pwr"></i>舵机供电：独立母线，不经 Uno</li>
+    </ul>
+    <p class="fine" data-step="3">引脚以最终控制固件为准：<code>D7 / D8 / D9</code> 与 <code>A0</code>。</p>
+  </div>
+
+  <svg class="arch-svg" viewBox="0 0 1100 740" aria-label="系统架构图">
+    <!-- sensing -->
+    <g data-step="1">
+      <rect x="20" y="250" width="220" height="150" fill="#FFFFFF" stroke="#20252B" stroke-width="1.5"/>
+      <text x="36" y="290" class="svg-lbl-s">感知层</text>
+      <text x="36" y="330" class="svg-lbl">红外传感器</text>
+      <text x="36" y="360" class="svg-sub">模拟输出 → A0</text>
+    </g>
+    <!-- decision -->
+    <g data-step="1">
+      <rect x="380" y="230" width="340" height="250" fill="#20252B"/>
+      <text x="404" y="268" class="svg-lbl-s" fill="#A9B0B8">决策层</text>
+      <text x="404" y="330" class="svg-title" fill="#F5F5F2">ARDUINO UNO R3</text>
+      <text x="404" y="366" class="svg-sub" fill="#C9CED3">状态机 · 三发循环</text>
+      <text x="404" y="398" class="svg-sub" fill="#C9CED3">串口 9600 · 开机自检</text>
+      <text x="404" y="430" class="svg-sub" fill="#C9CED3">固定时序 + 红外确认</text>
+    </g>
+    <!-- sensing → decision -->
+    <path class="draw" pathLength="1" data-step="2" d="M240 325 H380" fill="none" stroke="#315E85" stroke-width="2"/>
+    <text class="svg-tag" x="250" y="312" data-step="2">A0 ≤ 18</text>
+
+    <!-- decision → actuators -->
+    <path class="draw" pathLength="1" data-step="3" d="M720 290 H800 V175 H820" fill="none" stroke="#315E85" stroke-width="2"/>
+    <path class="draw" pathLength="1" data-step="3" d="M720 355 H820" fill="none" stroke="#315E85" stroke-width="2"/>
+    <path class="draw" pathLength="1" data-step="3" d="M720 420 H800 V535 H820" fill="none" stroke="#315E85" stroke-width="2"/>
+    <text class="svg-tag" x="740" y="278" data-step="3">D7</text>
+    <text class="svg-tag" x="740" y="343" data-step="3">D8</text>
+    <text class="svg-tag" x="740" y="408" data-step="3">D9</text>
+
+    <!-- actuators -->
+    <g data-step="3">
+      <rect x="820" y="120" width="270" height="110" fill="#FFFFFF" stroke="#20252B" stroke-width="1.5"/>
+      <text x="840" y="158" class="svg-lbl-s">D7 · 投球</text>
+      <text x="840" y="196" class="svg-lbl">舵机 1</text>
+      <text x="840" y="216" class="svg-sub">90° ↔ 150°</text>
+    </g>
+    <g data-step="3">
+      <rect x="820" y="300" width="270" height="110" fill="#FFFFFF" stroke="#20252B" stroke-width="1.5"/>
+      <text x="840" y="338" class="svg-lbl-s">D8 · 蓄力</text>
+      <text x="840" y="376" class="svg-lbl">舵机 2（连续旋转）</text>
+      <text x="840" y="396" class="svg-sub">1100 / 1500 / 1800 μs</text>
+    </g>
+    <g data-step="3">
+      <rect x="820" y="480" width="270" height="110" fill="#FFFFFF" stroke="#20252B" stroke-width="1.5"/>
+      <text x="840" y="518" class="svg-lbl-s">D9 · 卡扣</text>
+      <text x="840" y="556" class="svg-lbl">舵机 3</text>
+      <text x="840" y="576" class="svg-sub">0° ↔ 90°</text>
+    </g>
+
+    <!-- power -->
+    <path class="draw" pathLength="1" data-step="4" d="M240 640 H820" fill="none" stroke="#D17A36" stroke-width="2" stroke-dasharray="10 7"/>
+    <g data-step="4">
+      <rect x="20" y="600" width="220" height="90" fill="#F5F5F2" stroke="#D17A36" stroke-width="1.5"/>
+      <text x="36" y="636" class="svg-lbl-s" fill="#D17A36">舵机电源</text>
+      <text x="36" y="664" class="svg-sub">独立 5 V / 10 A 母线</text>
+    </g>
+    <text class="svg-sub" x="520" y="670" data-step="4" fill="#D17A36">不经 Uno 5V 引脚</text>
+
+    <!-- annotation -->
+    <text class="svg-fine" x="820" y="630" data-step="4">三舵机共地 · 信号线与功率线分开走线</text>
+    <text class="svg-fine" x="20" y="720" data-step="4">示意图 · 绘制依据：最终控制固件</text>
+  </svg>
+  <aside class="notes">三层关系：红外给出是否到位的条件，Uno 决定动作顺序，舵机执行动作。橙色是舵机功率回路，与 Uno 逻辑电源分离。</aside>
+</section>
+
+<!-- ============ 04 MECHANICAL ============ -->
+<section class="slide s-mech" data-title="机械设计">
+  <div class="chrome"><span>04 — MECHANICAL DESIGN</span><span>分解结构 · 运动方向</span></div>
+
+  <p class="kicker mech-kicker">04 / MECHANICAL DESIGN</p>
+  <h2 class="h-xl mech-title">机械设计</h2>
+
+  <figure class="mech-main" data-step="1">
+    <img src="assets/images/model_a.png" alt="击发机构三维模型 视角 A">
+    <figcaption>A · 摆臂与底座（SolidWorks 渲染）</figcaption>
+  </figure>
+
+  <figure class="mech-sub s-b" data-step="2">
+    <img src="assets/images/model_b.png" alt="视角 B">
+    <figcaption>B · 侧向视角</figcaption>
+  </figure>
+  <figure class="mech-sub s-d" data-step="2">
+    <img src="assets/images/model_d.png" alt="视角 D">
+    <figcaption>D · 末端细节</figcaption>
+  </figure>
+
+
+  <ol class="mech-layers" data-step="3">
+    <li><span>①</span><div><h4>底座</h4><p>平板件，带圆形销孔与弧形槽；计划书称弧形槽用于俯仰调节。</p></div></li>
+    <li><span>②</span><div><h4>管状发射通道</h4><p>撞针沿通道轴线击发，球从管口射出；通道与舵机的对应关系待实物核对。</p></div></li>
+    <li><span>③</span><div><h4>卡扣配合件</h4><p>与卡扣舵机配合，完成蓄力后的锁定与释放。</p></div></li>
+  </ol>
+
+  <p class="mech-note" data-step="4">编号为功能示意；部件与三个舵机的安装对应关系待实物核对。</p>
+  <aside class="notes">重点页。先指 A 视图的底座与摆臂，再说明三个局部功能。注意：三维模型是计划书图 1，尚未与三个舵机的安装位置一一核对，所以页面不给对应关系下定论。</aside>
+</section>
+
+<!-- ============ 05 WORKING PRINCIPLE ============ -->
+<section class="slide s-principle" data-title="工作原理">
+  <div class="chrome"><span>05 — WORKING PRINCIPLE</span><span>投球 · 蓄力 · 锁定 · 释放</span></div>
+
+  <p class="kicker prin-kicker">05 / WORKING PRINCIPLE</p>
+  <h2 class="h-xl prin-title">一发的完整过程</h2>
+  <p class="prin-sub">四个阶段依次推进。时长均为固件设定值，未经测量校准。</p>
+
+  <div class="rail">
+    <div class="rail-line"><i class="rail-fill" data-step-fill></i></div>
+
+    <div class="stn s1" data-step="1">
+      <span class="stn-n">01</span>
+      <h3>投球</h3>
+      <p class="stn-hd">D7 摆臂 90° → 150° → 90°</p>
+      <dl><dt>摆动</dt><dd>800 ms</dd><dt>回位</dt><dd>600 ms</dd></dl>
+      <p>摆臂完成一次动作后回位，随后等待红外确认球到位。</p>
+    </div>
+    <div class="stn s2" data-step="2">
+      <span class="stn-n">02</span>
+      <h3>蓄力</h3>
+      <p class="stn-hd">D8 连续旋转 · 1100 μs</p>
+      <dl><dt>卡扣</dt><dd>0°（释放）</dd><dt>蓄力</dt><dd>3000 ms</dd></dl>
+      <p>连续舵机按固定方向运行，为蓄力段提供动力输入。</p>
+    </div>
+    <div class="stn s3" data-step="3">
+      <span class="stn-n">03</span>
+      <h3>锁定</h3>
+      <p class="stn-hd">D9 卡扣 0° → 90°</p>
+      <dl><dt>卡扣动作</dt><dd>500 ms</dd><dt>D8</dt><dd>停止 1500 μs</dd></dl>
+      <p>卡扣转到 90° 后，D8 先停转，再进入反向段。</p>
+    </div>
+    <div class="stn s4" data-step="4">
+      <span class="stn-n">04</span>
+      <h3>释放</h3>
+      <p class="stn-hd">D8 反转 1800 μs · D9 回 0°</p>
+      <dl><dt>反转</dt><dd>1300 ms</dd><dt>等待</dt><dd>800 ms</dd></dl>
+      <p>卡扣回到 0° 后机构释放，随后间隔 1000 ms 进入下一发。</p>
+    </div>
+  </div>
+  <aside class="notes">按 → 逐段推进。注意：固件仅定义时序与角度，蓄力段到锁定段的物理能量传递过程需结合实物视频说明，本页不做定量描述。</aside>
+</section>
+
+<!-- ============ 06 HARDWARE ============ -->
+<section class="slide s-hw" data-title="硬件架构">
+  <div class="chrome"><span>06 — HARDWARE ARCHITECTURE</span><span>Uno · 三舵机 · 传感器 · 接口</span></div>
+
+  <div class="hw-text">
+    <p class="kicker">06 / HARDWARE</p>
+    <h2 class="h-xl">硬件架构<br>与接口分配</h2>
+    <p class="body" data-step="1">Uno 只承担逻辑与信号。三个舵机与传感器各占一个接口，舵机功率由独立电源供给。</p>
+  </div>
+
+  <table class="hw-table" data-step="2">
+    <thead><tr><th>接口</th><th>器件</th><th>方向</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>A0</td><td>红外传感器</td><td>输入 · 模拟</td><td>空场约 20，有球约 17</td></tr>
+      <tr><td>D7</td><td>舵机 1 · 投球</td><td>输出 · PWM</td><td>角度 90° / 150°</td></tr>
+      <tr><td>D8</td><td>舵机 2 · 蓄力</td><td>输出 · PWM</td><td>脉宽 1100 / 1500 / 1800 μs</td></tr>
+      <tr><td>D9</td><td>舵机 3 · 卡扣</td><td>输出 · PWM</td><td>角度 0° / 90°</td></tr>
+      <tr><td>USB</td><td>Uno 逻辑供电</td><td>5 V</td><td>仅逻辑与传感器</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hw-power" data-step="3">
+    <div><span>逻辑域</span><p>USB 5 V → Uno · 传感器</p></div>
+    <div class="pwr-orange"><span>功率域</span><p>独立 5 V / 10 A 母线 → 三舵机，共地，不经 Uno 5V</p></div>
+  </div>
+  <p class="fine hw-fine" data-step="3">供电参数为规范设计值，最终以实物铭牌与实测为准。</p>
+  <aside class="notes">关键讲法：每个接口的功能与单位都可以在代码里找到对应。舵机电源不经过 Uno，这是本项目电气安全的基本约束。</aside>
+</section>
+
+<!-- ============ 07 CONTROL SYSTEM ============ -->
+<section class="slide s-ctrl" data-title="控制系统">
+  <div class="chrome"><span>07 — CONTROL SYSTEM</span><span>舵机控制方式 · 执行器参数</span></div>
+
+  <p class="kicker ctrl-kicker">07 / CONTROL SYSTEM</p>
+  <h2 class="h-xl ctrl-title">控制方式与<br>执行器参数</h2>
+
+  <div class="scale scale-d7" data-step="1">
+    <header><b>D7 · 投球舵机</b><span>角度控制 · write()</span></header>
+    <div class="ruler">
+      <i class="tick" style="left:0%"><em>0°</em></i>
+      <i class="tick" style="left:50%"><em>90°</em></i>
+      <i class="tick" style="left:83.3%"><em>150°</em></i>
+      <i class="tick" style="left:100%"><em>180°</em></i>
+      <i class="band" style="left:50%;width:33.3%"></i>
+      <i class="knob" style="left:50%"></i>
+    </div>
+    <p>静止 90°，击打 150°，动作后回 90°</p>
+  </div>
+
+  <div class="scale scale-d8" data-step="2">
+    <header><b>D8 · 蓄力舵机</b><span>连续旋转 · writeMicroseconds()</span></header>
+    <div class="ruler">
+      <i class="tick" style="left:0%"><em>500</em></i>
+      <i class="tick" style="left:30%"><em>1100 CCW</em></i>
+      <i class="tick" style="left:50%"><em>1500 STOP</em></i>
+      <i class="tick" style="left:65%"><em>1800 CW</em></i>
+      <i class="tick" style="left:100%"><em>2500</em></i>
+      <i class="band-cw" style="left:50%;width:15%"></i>
+      <i class="band-ccw" style="left:30%;width:20%"></i>
+    </div>
+    <p>蓄力段逆向运行 3000 ms，释放前反向 1300 ms，停转点 1500 μs</p>
+  </div>
+
+  <div class="scale scale-d9" data-step="3">
+    <header><b>D9 · 卡扣舵机</b><span>角度控制 · write()</span></header>
+    <div class="ruler">
+      <i class="tick" style="left:0%"><em>0° 释放</em></i>
+      <i class="tick" style="left:100%"><em>90° 锁定</em></i>
+      <i class="knob" style="left:0%"></i>
+    </div>
+    <p>0° 为释放位，90° 为锁定位，动作 500 ms 完成</p>
+  </div>
+
+  <div class="ctrl-mode" data-step="4">
+    <div class="mode-row"><span>版本 A · 无红外</span><p>固定时序：每发按时间表执行，球是否到位不判断。</p></div>
+    <div class="mode-row on"><span>最终版 · 红外确认</span><p>等球时间最长 8 s，读数连续 300 ms ≤ 18 才进入蓄力；超时则跳过本发。</p></div>
+  </div>
+  <aside class="notes">三个通道的控制方式不同：D7、D9 按角度，D8 按脉宽。D8 用微秒值是因为它是连续旋转舵机，1500 μs 为停转点。</aside>
+</section>
+
+<!-- ============ 08 CONTROL SEQUENCE ============ -->
+<section class="slide s-seq" data-title="控制流程">
+  <div class="chrome"><span>08 — CONTROL SEQUENCE</span><span>自动控制流程 · 三发循环</span></div>
+
+  <p class="kicker seq-kicker">08 / CONTROL SEQUENCE</p>
+  <h2 class="h-xl seq-title">自动控制流程</h2>
+
+  <svg class="seq-svg" viewBox="0 0 1680 640" aria-label="控制流程图">
+    <defs>
+      <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#68717B"/></marker>
+    </defs>
+
+    <!-- row 1 -->
+    <g class="node" data-step="1"><rect x="20" y="40" width="260" height="120"/><text x="40" y="88" class="nt">上电自检</text><text x="40" y="124" class="ns">读取 A0 · 串口输出</text></g>
+    <g class="node" data-step="2"><rect x="340" y="40" width="300" height="120"/><text x="360" y="88" class="nt">投球摆臂</text><text x="360" y="124" class="ns">D7 90→150→90 · 1400 ms</text></g>
+    <g class="node" data-step="3"><rect x="700" y="40" width="300" height="120"/><text x="720" y="88" class="nt">等球到位</text><text x="720" y="124" class="ns">A0 ≤ 18 持续 300 ms</text></g>
+    <g class="node dec" data-step="4"><polygon points="1210,40 1310,100 1210,160 1110,100"/><text x="1210" y="96" class="nt" text-anchor="middle">到位?</text></g>
+    <g class="node" data-step="5"><rect x="1380" y="40" width="280" height="120"/><text x="1400" y="88" class="nt">卡扣打开</text><text x="1400" y="124" class="ns">D9 → 0° · 释放位</text></g>
+
+    <!-- row 2 -->
+    <g class="node" data-step="6"><rect x="1380" y="300" width="280" height="120"/><text x="1400" y="348" class="nt">蓄力</text><text x="1400" y="384" class="ns">D8 1100 μs · 3000 ms</text></g>
+    <g class="node" data-step="7"><rect x="1040" y="300" width="280" height="120"/><text x="1060" y="348" class="nt">卡扣锁定</text><text x="1060" y="384" class="ns">D9 → 90° · 500 ms</text></g>
+    <g class="node" data-step="8"><rect x="700" y="300" width="280" height="120"/><text x="720" y="348" class="nt">反转 · 释放</text><text x="720" y="384" class="ns">D8 1800 μs · 1300 ms</text></g>
+    <g class="node" data-step="9"><rect x="340" y="300" width="280" height="120"/><text x="360" y="348" class="nt">间隔等待</text><text x="360" y="384" class="ns">800 ms 发射 + 1000 ms</text></g>
+    <g class="node dec" data-step="10"><polygon points="180,290 290,360 180,430 70,360"/><text x="180" y="356" class="nt" text-anchor="middle" style="font-size:24px">第几发?</text><text x="180" y="384" class="ns" text-anchor="middle" style="font-size:15px">已完成 N 发</text></g>
+
+    <!-- row 3 -->
+    <g class="node end" data-step="11"><rect x="20" y="500" width="320" height="100"/><text x="40" y="542" class="nt">三轮完成 · 停止</text><text x="40" y="576" class="ns">停止循环，等待复位</text></g>
+
+    <!-- connectors -->
+    <path class="flow" d="M280 100 H340" data-step="2" marker-end="url(#ah)"/>
+    <path class="flow" d="M640 100 H700" data-step="3" marker-end="url(#ah)"/>
+    <path class="flow" d="M1000 100 H1110" data-step="4" marker-end="url(#ah)"/>
+    <path class="flow" d="M1310 100 H1380" data-step="5" marker-end="url(#ah)"/>
+    <path class="flow" d="M1520 160 V300" data-step="6" marker-end="url(#ah)"/>
+    <path class="flow" d="M1380 360 H1320" data-step="7" marker-end="url(#ah)"/>
+    <path class="flow" d="M1040 360 H980" data-step="8" marker-end="url(#ah)"/>
+    <path class="flow" d="M700 360 H620" data-step="9" marker-end="url(#ah)"/>
+    <path class="flow" d="M340 360 H290" data-step="10" marker-end="url(#ah)"/>
+    <path class="flow" d="M180 430 V500" data-step="11" marker-end="url(#ah)"/>
+    <path class="loop" d="M180 290 V240 H490 V162" data-step="10" marker-end="url(#ah)"/>
+
+    <text class="yes" x="1322" y="92" data-step="5">是</text>
+    <text class="no" x="1120" y="200" data-step="4">否：跳过本发 → 进入判断</text>
+    <text class="yes" x="200" y="232" data-step="10">是（&lt;3）：下一发</text>
+    <text class="no" x="196" y="470" data-step="11">否（=3）</text>
+  </svg>
+  <aside class="notes">按 → 依次点亮：先说上电自检，再讲投球与等球。判断为“否”时当前发被跳过，循环继续而非停机。三发结束后固件停止。</aside>
+</section>
+
+<!-- ============ 09 ENGINEERING CHALLENGE ============ -->
+<section class="slide s-chal" data-title="工程挑战">
+  <div class="chrome"><span>09 — ENGINEERING CHALLENGE</span><span>MG995 上膛扭矩</span></div>
+
+  <p class="kicker chal-kicker">09 / ENGINEERING CHALLENGE</p>
+  <h1 class="chal-title" data-step="1">MG995<br>上膛扭矩不足</h1>
+  <p class="chal-lead" data-step="1">上膛由 D8 连续旋转舵机完成，单向运行 3000 ms 储存能量。现阶段记录显示该段动力余量不足，但尚无堵转扭矩实测数据。</p>
+
+  <div class="chal-list">
+    <div class="row" data-step="2"><span class="tag-ok">已确认</span><p>上膛段由 MG995 承担，固件为 1100 μs 单向运行 3000 ms。</p></div>
+    <div class="row" data-step="3"><span class="tag-ok">已确认</span><p>舵机功率回路不经 Uno 5V；Uno 5V 不作为舵机电源。</p></div>
+    <div class="row" data-step="4"><span class="tag-ref">资料范围</span><p>MG995 堵转电流资料值约 1.2–2.5 A，克隆与批次差异大，非本机实测。</p></div>
+    <div class="row" data-step="5"><span class="tag-pend">待验证</span><p>候选原因：机械摩擦 / 卡滞、电源压降、减速传动负载偏大、连续舵机实际转速不可控。</p></div>
+  </div>
+
+  <div class="chal-meas" data-step="6">
+    <div><span>上膛所需扭矩</span><b>待实测</b></div>
+    <div><span>MG995 可用扭矩（实际电压下）</span><b>待实测</b></div>
+    <div><span>上膛段峰值电流</span><b>待实测</b></div>
+  </div>
+  <aside class="notes">本页先说明问题，不下结论。能确认的是：上膛依赖 MG995 单向运转；无法确认的是扭矩差距有多大，这些空位要用实测补齐，不能用推测填。</aside>
+</section>
+
+<!-- ============ 10 OPTIMIZATION ============ -->
+<section class="slide s-opt" data-title="工程优化">
+  <div class="chrome"><span>10 — OPTIMIZATION</span><span>问题 · 原因 · 措施 · 结果</span></div>
+
+  <p class="kicker opt-kicker">10 / OPTIMIZATION</p>
+  <h2 class="h-xl opt-title">工程优化</h2>
+
+  <div class="ledger">
+    <div class="lg-head"><span>问题</span><span>原因</span><span>措施</span><span>结果</span></div>
+    <div class="lg-row" data-step="1">
+      <span>MG995 负载能力不足</span>
+      <span class="pend">待验证 · 需堵转实测</span>
+      <span>规范方案：MG995 走独立 5 V 母线，18 AWG 支路，XT30 / 螺钉端子连接（待按实物确认）</span>
+      <span class="res" data-field="opt-mg">改良前 / 后：待录入</span>
+    </div>
+    <div class="lg-row" data-step="2">
+      <span>Arduino Uno 板载 5 V 供电约束</span>
+      <span>Uno 5 V 引脚与 V 排针电流能力有限，不适合承担舵机电流</span>
+      <span>逻辑与功率分离：舵机只取 S/G，V 排针不接舵机</span>
+      <span class="res" data-field="opt-5v">改良前 / 后：待录入</span>
+    </div>
+    <div class="lg-row" data-step="3">
+      <span>机械受力与传动问题</span>
+      <span class="pend">待验证 · 受力分析在研</span>
+      <span>热熔螺母连接取代直接咬合打印件，降低滑丝风险（计划书方案）</span>
+      <span class="res" data-field="opt-mech">改良前 / 后：待录入</span>
+    </div>
+    <div class="lg-row" data-step="4">
+      <span>触发判断可能误判</span>
+      <span class="pend">推测 · 待验证：单次读数可能受瞬时干扰</span>
+      <span>红外 8 次平均 + 300 ms 连续确认；超时跳过；参数集中在常量区</span>
+      <span class="res" data-field="opt-ir">改良前 / 后：待录入</span>
+    </div>
+  </div>
+
+  <svg class="force-svg" viewBox="0 0 360 240" data-step="5" aria-label="受力示意">
+    <line x1="30" y1="200" x2="330" y2="200" stroke="#68717B" stroke-width="1"/>
+    <polygon points="170,200 190,200 180,178" fill="#20252B"/>
+    <line x1="40" y1="120" x2="320" y2="60" stroke="#315E85" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="180" cy="178" r="4" fill="#F5F5F2" stroke="#20252B" stroke-width="1.5"/>
+    <line x1="90" y1="104" x2="90" y2="50" stroke="#D17A36" stroke-width="2" marker-end="url(#fh)"/>
+    <defs><marker id="fh" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#D17A36"/></marker></defs>
+    <text x="100" y="46" class="svg-fine" fill="#D17A36">F 驱动力</text>
+    <text x="196" y="196" class="svg-fine">支点</text>
+    <text x="30" y="234" class="svg-fine">受力分析示意 · 非实测，力臂未标定</text>
+  </svg>
+  <aside class="notes">问题—原因—措施—结果是整页主线。目前可确认的措施是电源分离与参数集中；“结果”一栏需要按实测数据填写，未填写前不得宣布改良有效。</aside>
+</section>
+
+<!-- ============ 11 VALIDATION ============ -->
+<section class="slide s-val" data-title="实验验证">
+  <div class="chrome"><span>11 — EXPERIMENTAL VALIDATION</span><span>测试记录 · 数据</span></div>
+
+  <p class="kicker val-kicker">11 / VALIDATION</p>
+  <h2 class="h-xl val-title">实验验证</h2>
+
+  <div class="ir-scale" data-step="1">
+    <header><b>红外读数标定</b><span>固件注释实测 · 模拟值 0–1023</span></header>
+    <div class="ir-track">
+      <i class="zone-ball"></i>
+      <i class="thr" style="left:40%"></i>
+      <span class="pt" style="left:30%"><em>有球 17</em></span>
+      <span class="pt" style="left:60%"><em>空场 20</em></span>
+      <span class="thr-lb" style="left:40%">阈值 ≤18</span>
+    </div>
+    <div class="ir-labels"><span>14</span><span>16</span><span>18</span><span>20</span><span>22</span><span>24</span></div>
+    <p>阈值 18 位于空场 20 与有球 17 之间，余量仅 2 个读数。传感器与距离、光照的关系尚未系统测试。</p>
+  </div>
+
+  <table class="val-table" data-step="2">
+    <thead><tr><th>测试项</th><th>条件</th><th>结果</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>红外空场读数</td><td>无球，固件开机自检</td><td>约 20</td><td><span class="st-ok">已记录</span></td></tr>
+      <tr><td>红外有球读数</td><td>球放置到位</td><td>约 17</td><td><span class="st-ok">已记录</span></td></tr>
+      <tr><td>单发完整流程</td><td>三发循环中 1 发</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
+      <tr><td>三发连续运行</td><td>整机满电，无复位</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
+      <tr><td>MG995 堵转电流</td><td>单只 / 三只同时</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
+      <tr><td>重复性</td><td>同条件连续 N 次</td><td class="pend">待录入</td><td><span class="st-pend">未测</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="val-chart" data-step="3">
+    <header><b>上膛段重复性</b><span>单位待定 · 数据未录入</span></header>
+    <div class="bars" id="valBars"></div>
+    <p class="chart-empty" id="valEmpty">数据待录入：在 <code>js/data.js</code> 的 <code>validation.runs</code> 中填入实测值后，此处自动绘制。</p>
+  </div>
+  <aside class="notes">可以确定的数据只有红外标定的两个读数。其余测试项必须实测后才能写结论。若现场被问到可靠性，诚实回答：尚未完成系统测试。</aside>
+</section>
+
+<!-- ============ 12 FINAL PROTOTYPE ============ -->
+<section class="slide s-final" data-title="最终样机">
+  <div class="chrome"><span>12 — FINAL PROTOTYPE</span><span>运行视频 · 核心成果</span></div>
+
+  <div class="video-frame" data-step="1">
+    <video id="runVideo" controls preload="metadata" src="assets/videos/run.mp4"></video>
+    <div class="video-missing" id="videoMissing">
+      <b>运行视频未放入</b>
+      <p>将测试视频保存为 <code>presentation/assets/videos/run.mp4</code> 后刷新页面。</p>
+    </div>
+  </div>
+  <figcaption class="video-cap" data-step="1">图 12 · 样机运行记录（真实视频，文件待放入）</figcaption>
+
+  <p class="kicker fin-kicker">12 / FINAL PROTOTYPE</p>
+  <h2 class="h-xl fin-title">核心成果</h2>
+  <ol class="fin-list">
+    <li data-step="2"><b>三舵机协同控制</b><span>投球、蓄力、卡扣按固件时序联动</span></li>
+    <li data-step="3"><b>红外确认后再蓄力</b><span>球到位判断带确认时间与超时</span></li>
+    <li data-step="4"><b>三发循环后自动停止</b><span>单发失败跳过，不死循环</span></li>
+    <li data-step="5"><b>逻辑与功率分离</b><span>接口与供电按规范文档冻结</span></li>
+  </ol>
+  <aside class="notes">播放前说明视频录制条件。若视频缺失，页面会显示提示，不会留空白。核心成果只列出固件与设计中已经存在的内容。</aside>
+</section>
+
+<!-- ============ 13 LIMITATIONS ============ -->
+<section class="slide s-lim" data-title="局限与展望">
+  <div class="chrome"><span>13 — LIMITATIONS &amp; FUTURE WORK</span><span>局限性 · 可靠性 · 后续</span></div>
+
+  <div class="lim-head">
+    <p class="kicker">13 / LIMITATIONS</p>
+    <h2 class="h-xl">局限与<br>后续工作</h2>
+  </div>
+
+  <ol class="lim-list">
+    <li data-step="1"><span>01</span><p>尚无系统实测数据，性能与可靠性结论待补。</p></li>
+    <li data-step="2"><span>02</span><p>MG995 堵转电流与电源余量未经测量，上膛扭矩问题未量化。</p></li>
+    <li data-step="3"><span>03</span><p>机械寿命与磨损未评估，连续运行后的间隙与松动未知。</p></li>
+    <li data-step="4"><span>04</span><p>开环定时控制，无角度或电流反馈；超时仅跳过一发，没有声光报警。</p></li>
+    <li data-step="5"><span>05</span><p>整机未完成连续运行考核，多轮后的温升与异常复位情况未知。</p></li>
+  </ol>
+
+  <div class="lim-next" data-step="6">
+    <p class="kicker">FUTURE WORK</p>
+    <ul>
+      <li>测量 MG995 堵转扭矩与峰值电流，确定电源与减速比</li>
+      <li>增加角度 / 电流反馈，将时序控制改为状态反馈</li>
+      <li>完成 N 次重复性测试并记录失败样本</li>
+      <li>超时加入 LED 或蜂鸣提示，并接入硬件急停</li>
+      <li>以最终固件为准，同步接口规范与接线表的引脚分配</li>
+    </ul>
+  </div>
+  <aside class="notes">局限要主动说，并用“待实测”回答数据问题。后续工作与上一页的局限一一对应。</aside>
+</section>
+
+<!-- ============ 14 CONCLUSION ============ -->
+<section class="slide s-end" data-title="总结与致谢">
+  <div class="chrome"><span>14 — CONCLUSION</span><span>总结 · 团队 · 致谢</span></div>
+
+  <p class="kicker end-kicker">14 / CONCLUSION</p>
+  <h2 class="end-title" data-step="1">一套可编程、<br>可复现的投射控制流程。</h2>
+
+  <div class="end-grid">
+    <div class="end-team" data-step="2">
+      <p class="kicker">TEAM</p>
+      <ul>
+        <li><b>靳盛文</b><span>组长 · 代码与电路</span></li>
+        <li><b>曾振灏</b><span>组员 · 建模与设计</span></li>
+        <li><b class="muted">其余成员</b><span>待补充分工</span></li>
+      </ul>
+    </div>
+    <div class="end-ack" data-step="3">
+      <p class="kicker">ACKNOWLEDGEMENT</p>
+      <p>感谢江苏大学基础工程训练中心提供平台与指导。</p>
+    </div>
+  </div>
+
+  <div class="end-qa" data-step="4">Q &amp; A</div>
+  <aside class="notes">总结三句话：结构可以拆开看，流程可以逐步验证，数据缺口已经标明。感谢评审与指导教师。</aside>
+</section>
+
+</main>
+</div>
+
+<nav class="hud" aria-label="演示控制">
+  <div class="hud-progress"><i id="progressFill"></i></div>
+  <span class="hud-page" id="pageNo">01 / 14</span>
+  <span class="hud-title" id="pageTitle">封面</span>
+  <span class="hud-keys">← → 翻页 · Space 下一步 · F 全屏 · N 备注</span>
+</nav>
+<div class="notes-panel" id="notesPanel" hidden><b>演讲者备注</b><p id="notesText"></p></div>
+
+<script src="vendor/three.min.js?v=20261218"></script>
+<script src="js/data.js?v=20261218"></script>
+<script src="js/navigation.js?v=20261218"></script>
+<script src="js/animations.js?v=20261218"></script>
+<script src="js/three-scene.js?v=20261218"></script>
+<script src="js/app.js?v=20261218"></script>
+</body>
+</html>
